@@ -19,7 +19,7 @@ item back. Scores and sizes are planning assessments, not delivery promises.
 | Now | [Accept and release the core candidate](#release-acceptance) | Release gate | UAT | Release acceptance | Real recording, microphone, monitor and controller checks; resolve blockers and approve publication. |
 | 1 | [Reliable Voice and commands](#recording-and-onboarding-detail) | ★★★ | M | Existing-feature fixes / UAT | Reproduce recorded misses and tracking stalls; extend regression audio. |
 | 2 | [Trustworthy take/file identity](#recording-and-onboarding-detail) | ★★★ | M | RC15 batch | Verify first takes, external recorder restarts and every actual output file. |
-| RC1 prep | [Local recording readiness](docs/PLAN-2.1-RC1.md#local-recording-setup) | ★★★ | M | v2.1 RC1 proposal | Capture the empty room and check room noise, voice and head position in Prepare to record. |
+| RC1 prep | [Local recording readiness](docs/PLAN-2.1-RC1.md#local-recording-setup) | ★★★ | M | v2.1 RC1 proposal | Capture 15 seconds of empty-room video for the assembler. Check room noise, voice and head position in Prepare to record. |
 | 3 | [Accurate edit-pack word timings](#recording-and-onboarding-detail) | ★★★ | M | RC15 manual review | Propose opt-in local review after Finish for [v2.1 RC1](docs/PLAN-2.1-RC1.md). |
 | 4 | [Measured recording sync](#recording-and-onboarding-detail) | ★★★ | M | Validate existing | Verify file offsets on the core candidate. Scope per-file picture-sync review for v2.1 after the automatic review flow. |
 | 5 | [Accessible command training](#recording-and-onboarding-detail) | ★★★ | L | After v2 | Design the repeatable setup exercise for v2.1. Plan its first implementation after RC1. |
