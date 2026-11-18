@@ -4,8 +4,8 @@ Updated 18 November 2026. **Current candidate: 1.3.0 RC17 + Stream Deck 0.2.1.7.
 Released baseline: **Sightline 1.2.0 + Stream Deck 0.2.0**. The plugin is on
 Elgato Marketplace; the public 2.0 naming decision remains separate.
 
-**Next milestone in planning: v2.1 RC1.** Start with recorded Voice regressions
-and opt-in review after a finished recording. See the
+**Next milestone in planning: v2.1 RC1.** Start with recorded Voice regressions,
+a complete local recording setup and opt-in review after Finish. See the
 [ranked v2.1 candidate plan](docs/PLAN-2.1-RC1.md).
 
 ## Roadmap highlights
@@ -19,6 +19,7 @@ item back. Scores and sizes are planning assessments, not delivery promises.
 | Now | [Accept and release the core candidate](#release-acceptance) | Release gate | UAT | Release acceptance | Real recording, microphone, monitor and controller checks; resolve blockers and approve publication. |
 | 1 | [Reliable Voice and commands](#recording-and-onboarding-detail) | ★★★ | M | Existing-feature fixes / UAT | Reproduce recorded misses and tracking stalls; extend regression audio. |
 | 2 | [Trustworthy take/file identity](#recording-and-onboarding-detail) | ★★★ | M | RC15 batch | Verify first takes, external recorder restarts and every actual output file. |
+| RC1 prep | [Local recording readiness](docs/PLAN-2.1-RC1.md#local-recording-setup) | ★★★ | M | v2.1 RC1 proposal | Capture the empty room and check room noise, voice and head position in Prepare to record. |
 | 3 | [Accurate edit-pack word timings](#recording-and-onboarding-detail) | ★★★ | M | RC15 manual review | Propose opt-in local review after Finish for [v2.1 RC1](docs/PLAN-2.1-RC1.md). |
 | 4 | [Measured recording sync](#recording-and-onboarding-detail) | ★★★ | M | Validate existing | Verify file offsets on the core candidate. Scope per-file picture-sync review for v2.1 after the automatic review flow. |
 | 5 | [Accessible command training](#recording-and-onboarding-detail) | ★★★ | L | After v2 | Design the repeatable setup exercise for v2.1. Plan its first implementation after RC1. |

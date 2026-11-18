@@ -6,17 +6,18 @@ Use the same priority numbers and value bands as the
 in parallel. Fix any reproducible v2 blocker on the v2 release line and carry
 the fix forward to v2.1. Base the first v2.1 candidate on the accepted v2 build.
 
-**First candidate outcome.** Finish a recording and have Sightline prepare a
-local audio review for the editor, when the operator has opted in. Start by
-making the known Voice and recorder cases repeatable so the new workflow can
-be measured against them.
+**First candidate outcome.** Prepare the room, framing and sound for a local
+recording in one workflow. After Finish, Sightline can prepare a local audio
+review for the editor if the operator has opted in. Use repeatable Voice and
+recorder cases to verify both ends of the workflow.
 
 | Sequence | Existing priority | Value and size | Scope | Evidence to move on |
 | --- | --- | --- | --- | --- |
 | Before the RC1 build | V2 release acceptance | UAT | Run the short Voice, OBS, microphone, display and controller checks. Resolve reproducible blockers and establish the v2 baseline. | Short real recording with the expected takes and output files. Use the existing production evidence for full sessions. |
 | 1 | **1 · Voice and commands** | ★★★ / S for this slice | Add a small recorded regression set for Next section, Retake and Finish. Capture a fresh repro if a case lacks usable audio and compare the intended action with what the recogniser does. | Known examples replay through the recogniser. Check action, section and timing, and check that ordinary script speech does not start or stop the recorder. |
 | 2 | **2 · Match takes to files** | Dependency | Reuse the existing recording associations for the automation trigger and test late Stop, restart and uncertain continuity. | Analysis starts for the finished session with its own finalised scratch audio and take log. A late event cannot point it at the next session. |
-| 3 | **3 · Edit-pack timings** | ★★★ / M | Add opt-in local analysis after Finish. Reuse the existing worker, comparisons and exports, and expose progress and recovery through Recording review. | A normal take and a false start produce separate comparisons. Timing, command ranges and any missing-word suggestions remain reviewable. Check the exported timing source and original live evidence. |
+| 3 | **RC1 prep · Local recording readiness** | ★★★ / M | Add an empty-room still to Prepare to record alongside the existing room noise, voice, head position and test recording steps. | Preview and save a clean reference from the selected camera or scene. Confirm the sound readings and saved framing belong to the same setup. |
+| 4 | **3 · Edit-pack timings** | ★★★ / M | Add opt-in local analysis after Finish. Reuse the existing worker, comparisons and exports, and expose progress and recovery through Recording review. | A normal take and a false start produce separate comparisons. Timing, command ranges and any missing-word suggestions remain reviewable. Check the exported timing source and original live evidence. |
 | Next candidate | **4 · Measured sync** | ★★★ / M | Plan per-file visual sync review around the existing audio offset. Let the editor record which clap or flash was verified in each master. | Main and clean-camera files have separate offsets. Picture sync remains unverified until someone checks a visible cue in that file. |
 | Design in parallel | **5 · Accessible command training** | ★★★ / L for the full workflow | Mock a rerunnable Voice setup exercise with a wake word and a few core commands. Carry the first buildable slice into the next candidate after review. | The exercise supports repeat, skip and cancel, tests fresh utterances and lets the operator accept a local correction explicitly. Practice does not operate OBS. |
 | After higher-value work | **6–7 · MCP and diagnostics** | ★★ / S–M | Extend client examples or diagnostics where actual acceptance testing reveals a gap. | Existing clients, permissions, profiles and tools continue to work. |
@@ -24,6 +25,29 @@ be measured against them.
 
 Rust/Tauri and licensing remain separate research topics. See the
 [longer-term roadmap](../ROADMAP.md#longer-term-exploration-platform-and-commercial-model).
+
+## Local recording setup
+
+Extend the existing [Prepare to record workflow](guide/16-prepare-to-record.md).
+Use an **empty-room still** as the first version of the background reference.
+It gives the editor a clean view of the room before the presenter enters the shot.
+
+1. Select the camera or OBS scene preview that matches the recording. Set the
+   intended crop and lighting. Step out of frame and capture a still with an
+   explicit action or a short countdown. Preview it and retake if needed.
+2. Run the quiet room-noise check. Return to the marked position, align your
+   head and eyes with the shared guide, and run the voice check using the
+   production microphone. Keep the room and voice measurements distinct.
+3. Review the existing short test clip for picture and sound, then save the
+   recording reference with the empty-room still, head position, audio
+   baseline and test result. Keep the still local and tied to that setup.
+
+The still should come from the selected picture feed, free of prompter text
+and guide overlays. Capturing it uses the enabled preview. The production
+recorder starts through its usual controls. If the camera, scene, crop or
+lighting changes, prompt for a fresh background reference. Show when a
+reference is missing or skipped, and let existing saved setups be opened and
+updated individually.
 
 ## RC1 recording review scope
 
@@ -49,14 +73,19 @@ Rust/Tauri and licensing remain separate research topics. See the
    for Retake and the slot-04 evidence for repeated openings, late live
    timings, section commands and possible misreads. Treat those misreads as
    listening cases until reviewed.
-2. Run one short physical OBS session with a false start and a complete take.
+2. On the actual camera and microphone, capture an empty-room still, confirm
+   that it matches the recording crop, and review the room noise, voice level,
+   head position and test clip. Restore the setup after a break and check what
+   happens when the source or crop changes. Verify that preparing the still
+   leaves the recording stopped.
+3. Run one short physical OBS session with a false start and a complete take.
    Pause, resume, finish, and start a second recording. Confirm one review for
    each opted-in finished session, with the correct file and take identities.
-3. Check queued, running, complete, cancelled and unavailable states. Cover a
+4. Check queued, running, complete, cancelled and unavailable states. Cover a
    missing model, an external recorder restart, and a new recording while
    analysis is running. Confirm the previous review remains usable and that
    manual transcription and timed-transcript import still work.
-4. Verify export with a known recording. Compare the transcript and timing
+5. Verify export with a known recording. Compare the transcript and timing
    warnings against the audio. Check that all nine slots, saved settings and
    controller assignments carry forward. Update help, samples and the feature
    reference when the candidate has passed the relevant checks.
