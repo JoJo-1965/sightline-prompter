@@ -1,12 +1,11 @@
 # Sightline Prompter feature grid
 
-**Review basis: Sightline 1.3.0 RC16 preview, documentation revision 32, 15 November 2026.**
-**Build version:** `1.3.0-rc.16` · **Publication status:** Preview
+**Review basis: Sightline 1.3.0 RC17 preview, documentation revision 33, 18 November 2026.**
+**Build version:** `1.3.0-rc.17` · **Publication status:** Preview
 
 **Maintained source:** [Feature grid](https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/FEATURE-GRID.md)
 
-This grid describes the preview built from `152d36f`, including the RC16
-toolbar position correction, with companion Stream Deck plugin **0.2.1.7** candidate. It includes stable 1.2.0 features plus the explicitly labelled RC additions. The build manifest also records the packaging/documentation
+This grid describes the preview built from `152d36f` plus the RC17 Page mode corrections, with companion Stream Deck plugin **0.2.1.7** candidate. It includes stable 1.2.0 features plus the explicitly labelled RC additions. The build manifest also records the packaging/documentation
 snapshot. The public app release remains **1.2.0**; this document
 does not certify an individual recording setup.
 
@@ -89,7 +88,7 @@ Reference: [Scrolling and voice](guide/03-scrolling-and-voice.md) and [Recording
 | Mode selection | Included | Visible Voice / Page / Scroll toolbar buttons plus Mode and pace; relevant controls follow the selected mode. | Pause delivery before switching; held Voice can change mode. Explicit operator choice overrides an authored Notes default for the open script; Voice requires enabled speech and microphone input. |
 | Steady scrolling | Included | Automatic scrolling at a chosen words-per-minute pace. | Timings are estimates and depend on the script and delivery. |
 | Voice following | Optional | Advances through the script as recognised speech matches the words being read. | Requires microphone access and a configured local or online speech engine. |
-| Page and talking-point mode | Included | Notes/Page displays talking points divided by headings, explicit page breaks or plain paragraphs in unstructured scripts. Toolbar Previous/Next disable at the ends. | Pages advance through navigation controls rather than continuous speech alignment. |
+| Page and talking-point mode | Included | Notes/Page displays talking points divided by headings, explicit page breaks or plain paragraphs in unstructured scripts. Toolbar Previous/Next disable at the ends. The opening words follow the saved sightline when the page fits. | Silent `[NEXT: Page title]` previews remain inline during delivery with Normal or Dimmed inline directions. |
 | Start, pause and resume | Included | Toolbar, keyboard, voice and enabled remote controls. | Recorder behaviour is separately configured in the OBS section. |
 | Current-section status | Included | Yellow section/total pill on the persistent recorder row; RC16 docks that row near the top while the toolbar hides. | Explicitly paged Notes shows page/total. Follows navigation and retakes. Toolbar visibility does not move the reading text. |
 | On air reading view | Included | A separate On air state changes the operator/reading presentation and configured backing. | On air describes the prompter view; use the confirmed recording pill to check the recorder. |
@@ -168,7 +167,7 @@ Reference: [Script directives](SCRIPT-DIRECTIVES.md) and [AI script brief](AI-SC
 | Script recording commands | Dependent | Optional `{record: on}`, `{record: off}`, `{record: pause}` and `{record: resume}`. | Require enabled OBS recording controls; loading a script never executes them. |
 | Pace, notes and page directives | Optional | Section WPM/targets, script pacing, `{mode: notes}` and `{page}`. | The script checker documents supported values and catches unknown directives. |
 
-| Floating HUD cues | Optional | RC10: a gold short-cue pill above the active reading line during delivery; compact on short windows. Paused Review restores inline bracket directions. | No cue-induced script reflow; quoted Say speech and preparation notes remain distinct. |
+| Floating HUD cues | Optional | RC10: a gold short-cue pill above the active reading line during delivery; compact on short windows. Paused Review restores inline bracket directions. | No cue-induced script reflow. In Page mode, silent Next previews stay inline, leaving the HUD for delivery cues. |
 | Head-relative pointing targets | Optional | RC4: centres bisect each saved head-edge/prompter-edge gap, at a shared below-eye height; words render above fixed markers. | Local reference geometry, not live gesture detection. Actual camera, mirror and multi-screen placement require UAT. |
 | HUD controller visibility | Optional | RC4: one optional action across pad, phone and mapped inputs; companion 0.2.1.6 adds a Display function with its own icon. | Capability-gated; no per-direction keys, recorder action or automatic profile replacement. |
 

@@ -1,6 +1,6 @@
 # Sightline Prompter
 
-> **Development preview: 1.3.0 RC16, documentation revision 32.**
+> **Development preview: 1.3.0 RC17, documentation revision 33.**
 > The public download below is stable 1.2.0. This candidate adds optional
 > [post-record audio review](docs/guide/19-post-record-review.md) and a
 > [rerunnable guided tour](docs/guide/20-guided-tour.md). Read the
@@ -155,6 +155,11 @@ on your own setup. OBS-scene calibration is a sampled preview, not the encoder o
 · [Roadmap](ROADMAP.md)
 
 ## Change log
+
+### 1.3.0 RC17 — Page mode sightline and live Next cues
+
+Page mode honours the sightline when the page fits and keeps silent Next
+previews visible during delivery. [RC17 notes](docs/RELEASE-1.3.0.md#rc17).
 
 ### 1.3.0 RC16 — toolbar and persistent status alignment
 

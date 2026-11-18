@@ -1,5 +1,10 @@
 # Script directives
 
+**RC17 Page mode:** add an unquoted `[NEXT: Page title]` or
+`[Coming next: Page title]` as the last line of a page. It stays inline during
+delivery with Normal or Dimmed inline directions, and it does not advance the
+page. Use a normal page heading or `{page}` to define the actual break.
+
 **RC13 mode selection:** a script's Notes declaration supplies
 its initial display. The operator may explicitly choose Voice, Page or Scroll
 for that open script without altering its source. Auto format uses only the

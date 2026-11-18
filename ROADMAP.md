@@ -1,6 +1,6 @@
 # Sightline Prompter roadmap
 
-Updated 15 November 2026. **Current candidate: 1.3.0 RC16 + Stream Deck 0.2.1.7.**
+Updated 18 November 2026. **Current candidate: 1.3.0 RC17 + Stream Deck 0.2.1.7.**
 Released baseline: **Sightline 1.2.0 + Stream Deck 0.2.0**. The plugin is on
 Elgato Marketplace; the public 2.0 naming decision remains separate.
 
@@ -305,6 +305,9 @@ See [grouped release notes](docs/RELEASE-1.2.0.md) and the
 [current feature grid](docs/FEATURE-GRID.md) for exact behaviour and limits.
 
 ### In 1.3.0 preview
+
+**RC17:** Page mode starts at the sightline where it fits and retains silent
+Next cues in delivery.
 
 **RC16:** persistent session controls follow toolbar visibility, with stable
 pointer access, script position and review-note clearance after hidden resize.

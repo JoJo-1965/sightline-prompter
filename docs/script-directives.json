@@ -23,6 +23,11 @@
 		"whitespaceInsideBraces": "ignored",
 		"separator": ","
 	},
+	"pagePreviewCues": {
+		"syntax": ["[NEXT: Page title]", "[Coming next: Page title]"],
+		"placement": "End of the current page. Keep the title unquoted and use an ordinary heading or {page} for the page break.",
+		"description": "RC17 shows silent Next cues inline during Page delivery when inline directions are Normal or Dimmed. They never advance the page."
+	},
 	"pointingCues": {
 		"authoringContract": "POINTING-CUE-AUTHORING.md",
 		"authoring": "Match graphic label, presenter direction and exact spoken anchor across the shot plan, preparation comment and inline cue. Generated Sightline cues must be outside HTML comments; source wrappers require conversion. Verify output before Ready to record.",

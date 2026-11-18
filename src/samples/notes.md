@@ -19,6 +19,8 @@ Use the points as prompts while looking towards the lens.
 
 Leave room for a response.
 
+[NEXT: Make the point]
+
 # Make the point {target: 0:45}
 
 ## One clear idea
@@ -33,6 +35,8 @@ Connect it to the people in this conversation.
 
 Listen before moving on.
 
+[NEXT: Questions and discussion]
+
 # Questions and discussion {target: 0:45}
 
 ## What have we missed?
@@ -40,6 +44,8 @@ Listen before moving on.
 ## Who has not had a chance to speak?
 
 ## What would make this useful?
+
+[NEXT: Close with an action]
 
 # Close with an action {target: 0:45}
 

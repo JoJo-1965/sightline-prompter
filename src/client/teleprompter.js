@@ -1645,7 +1645,9 @@ async function prepareReading() {
 			return false;
 		}
 		hudCues.prepare();
-		setProductionNotesActive( md, true, { alignFirst: window.scrollY < 4, readingAnchor: getReadingAnchor(), hud: settings.hudCues !== false, includeHeadings: readSectionHeading() } );
+		const page = document.body.classList.contains( "points-mode" );
+		setProductionNotesActive( md, true, { alignFirst: !page && window.scrollY < 4, readingAnchor: getReadingAnchor(), hud: settings.hudCues !== false, includeHeadings: readSectionHeading(), page } );
+		if ( page ) scheduleMeasure();
 		measureDirectives( buildWordIndex( md ).ranges );
 		return true;
 	} finally {
@@ -2797,7 +2799,10 @@ function halfTextHeightEm() {
 }
 
 // A font that finishes loading changes the height of the text.
-document.fonts?.addEventListener( "loadingdone", () => updateReadingMarker() );
+document.fonts?.addEventListener( "loadingdone", () => {
+	updateReadingMarker();
+	if ( pointsMode() ) scheduleMeasure();
+} );
 
 function updateReadingMarker() {
 	if ( !readingMarker ) return;
@@ -2915,6 +2920,7 @@ window.electron.onCuePhrases( ( phrases ) => {
 
 window.addEventListener( "resize", () => {
 	updateReadingMarker();
+	if ( pointsMode() ) scheduleMeasure();
 	if ( isSteadyRunning() ) recalculateSteady();
 } );
 
@@ -3709,6 +3715,7 @@ function scheduleMeasure() {
 		measureQueued = false;
 		const mirrorTransform = md.style.transform;
 		md.style.transform = "";
+		if ( document.body.classList.contains( "points-mode" ) ) positionNotesPage();
 		const { ranges } = buildWordIndex( md );
 		measureDirectives( ranges );
 		if ( ranges.length < 2 ) {
@@ -3723,6 +3730,7 @@ function scheduleMeasure() {
 			};
 		}
 		md.style.transform = mirrorTransform;
+		if ( document.body.classList.contains( "points-mode" ) ) updateEdgeMask();
 		drawProgressTicks();
 		updateProgress();
 	} );
@@ -4110,6 +4118,7 @@ if ( controlBar && window.ResizeObserver ) {
 	new ResizeObserver( () => {
 		document.body.style.setProperty( "--bar-h", `${ controlBar.offsetHeight }px` );
 		updateReviewControlsInset();
+		if ( pointsMode() ) scheduleMeasure();
 	} ).observe( controlBar );
 }
 
@@ -5984,11 +5993,53 @@ function pointUnit( i ) {
 	return s ? { ...s, title: cleanHeading( s.heading ) } : null;
 }
 
+const notesBottomControls = [ pacingEl, autoScrollIndicator, commandPill ].filter( Boolean );
+const notesControlsObserver = new ResizeObserver( () => {
+	if ( pointsMode() ) scheduleMeasure();
+} );
+for ( const control of notesBottomControls ) notesControlsObserver.observe( control );
+
+function positionNotesPage() {
+	const blocks = [ ...md.children ].filter( el => el.classList.contains( "current-section" ) && el.textContent.trim() && el.offsetHeight );
+	if ( !blocks.length ) return;
+	// Work in unmirrored layout coordinates. Ignore hidden preparation notes and
+	// the empty padding paragraphs that the importer adds for scrolling modes.
+	const excluded = notePages ? "h1,h3,h4,h5,h6,.dir-text,.app-directive" : "h1,h2,h3,h4,h5,h6,.dir-text,.app-directive";
+	const range = document.createRange();
+	let textLine;
+	for ( const block of blocks ) {
+		const walker = document.createTreeWalker( block, NodeFilter.SHOW_TEXT, {
+			acceptNode: node => node.nodeValue.trim() && !node.parentElement.closest( excluded )
+				? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+		} );
+		while ( walker.nextNode() && !textLine ) {
+			range.selectNodeContents( walker.currentNode );
+			textLine = [ ...range.getClientRects() ].find( rect => rect.width && rect.height );
+		}
+		if ( textLine ) break;
+	}
+	const first = blocks[0].getBoundingClientRect();
+	const last = blocks.at( -1 ).getBoundingClientRect();
+	const oldInset = parseFloat( md.style.getPropertyValue( "--page-inset" ) ) || 0;
+	const baseline = window.scrollY - oldInset;
+	const controlsBottom = parseFloat( document.body.style.getPropertyValue( "--review-controls-bottom" ) ) || 0;
+	const topInset = Math.max( 0, Math.max( controlBar?.offsetHeight ?? 0, controlsBottom ) + 8 - first.top - baseline );
+	const bottomMargin = Math.max( 12, window.innerHeight * ( settings.marginBottom ?? 0 ) / 100 );
+	let bottom = window.innerHeight - bottomMargin;
+	for ( const control of notesBottomControls ) {
+		if ( control.offsetHeight ) bottom = Math.min( bottom, control.offsetTop - 8 );
+	}
+	const room = bottom - last.bottom - baseline;
+	const wanted = window.innerHeight * getReadingAnchor() - ( textLine ?? first ).top - baseline;
+	md.style.setProperty( "--page-inset", `${ Math.max( topInset, Math.min( wanted, room ) ) }px` );
+}
+
 function applyPointsView() {
 	const on = pointsMode() && pointCount() > 0;
 	document.body.classList.toggle( "points-mode", on );
 	document.body.classList.toggle( "notes-pages", on && !!notePages );
 	if ( !on ) {
+		md.style.removeProperty( "--page-inset" );
 		for ( const el of md.querySelectorAll( ".current-section" ) )
 			el.classList.remove( "current-section" );
 		return;
@@ -6001,6 +6052,7 @@ function applyPointsView() {
 		);
 	}
 	window.scrollTo( 0, 0 );
+	scheduleMeasure();
 }
 
 function goToPoint( index ) {
@@ -6381,11 +6433,15 @@ function takeLogged( take ) {
 function feedTakeLog( active ) {
 	if ( changingRecordingScript ) return;
 	const delivering = !scriptCheck && !cuePaused && !autoScrollStarting && ( isSteadyRunning() || pointsRunning || ( autoScrollActive && !autoScrollHandle?.isHeld() ) );
+	const page = document.body.classList.contains( "points-mode" );
 	hudCues.prepare();
-	if ( setProductionNotesActive( md, delivering, { readingAnchor: getReadingAnchor(), hud: settings.hudCues !== false, includeHeadings: readSectionHeading() } ) ) {
-		const { ranges } = buildWordIndex( md );
-		measureDirectives( ranges );
-		recalculateSteady();
+	if ( setProductionNotesActive( md, delivering, { readingAnchor: getReadingAnchor(), hud: settings.hudCues !== false, includeHeadings: readSectionHeading(), page } ) ) {
+		if ( page ) scheduleMeasure();
+		else {
+			const { ranges } = buildWordIndex( md );
+			measureDirectives( ranges );
+			recalculateSteady();
+		}
 	}
 	hudCues.update( delivering && !isEditMode );
 	syncScratchAudio( active );

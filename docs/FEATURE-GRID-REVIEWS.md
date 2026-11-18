@@ -651,3 +651,9 @@ input to the same session panel, without a second capture stream. Existing
 help, built-in reference, UAT, sample/promo capture
 guidance and JL candidate archive are reviewed together. No current stable
 release, Marketplace submission or live website deployment is implied.
+
+## 18 November 2026 — RC17 Page layout and live navigation cues
+
+Updated the Page and HUD rows, help, Notes example and layout guides. The
+276-capability total and companion contract are retained. Verified live Page
+mode at desktop and 1024 by 600 sizes.

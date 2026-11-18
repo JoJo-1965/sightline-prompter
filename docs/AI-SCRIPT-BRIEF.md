@@ -1,5 +1,9 @@
 # Brief for AI script writers: Sightline Prompter scripts
 
+**RC17 Page mode:** use an unquoted `[NEXT: Page title]` at the end of a
+page when the speaker needs to see what follows. It stays inline when they
+start delivery. Keep it short and use the next page's actual title.
+
 **RC14 controller contract:** mode/display selection is separate from delivery.
 Use explicit modes and display states through the documented API/MCP controls;
 do not invent script directives for Clean view or On top. Existing scripts and

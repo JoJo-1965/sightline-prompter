@@ -39,6 +39,7 @@ export function helpTabs( settings, notes = false ) {
 	readingSections.push( section( "Prepare a session", [
 		[ "Toolbar and session status", "When the toolbar hides, section and recorder controls move to the top. They stay put under the pointer; move into the clear top edge to reveal the toolbar. The script keeps its position" ],
 		[ "Voice / Page / Scroll", "Choose a toolbar reading mode while paused; Page has Previous/Next buttons and can page plain paragraphs. Your explicit choice can override a script mode for the open script" ],
+		[ "Page sightline and Next cue", "Page starts the opening words near your reading line. Longer pages start higher to fit. Silent [NEXT: Title] cues stay on the current page during delivery when inline directions are visible" ],
 		[ "Clean view / Click-through / On top", "Call-overlay controls on the toolbar. Recover clean chrome using the top-edge Show controls tab or Escape; global Ctrl+Shift+X off also restores controls" ],
 		[ "Ctrl+E > Auto format…", "Preview plain-text paragraphs/sections and optional starter cues/checks/pace; no recorder or forced stop is added. Apply changes the editor; Undo and Save apply" ],
 		[ "Ctrl+E > Insert…", "Insert a code, speaker direction, pointing cue or production note at the cursor. Edit selected values; normal Undo/Save apply. Samples need Save a copy" ],

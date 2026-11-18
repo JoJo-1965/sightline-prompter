@@ -1,11 +1,25 @@
 # Sightline 1.3.0 release notes
 
-**Current candidate: RC16 · 15 November 2026 · documentation revision 32.**
+**Current candidate: RC17 · 18 November 2026 · documentation revision 33.**
 This is the cumulative 1.3.0 history. The public stable app remains 1.2.0;
 Stream Deck companion 0.2.0 is published, with 0.2.1.7 a separate candidate.
 The RC sections below record when each change arrived. Later corrections
 supersede earlier behaviour; they do not change frozen older packages.
 
+
+<a id="rc17"></a>
+
+## RC17 — Page mode sightline and live Next cues
+
+18 November 2026 · documentation revision 33. Includes RC16.
+
+- The opening words sit at the saved sightline when the page fits. Longer
+  pages start higher to leave room for the final lines and pacing display.
+- Silent `[NEXT: Page title]` and `[Coming next: Page title]` directions stay
+  inline on the current page during delivery when inline directions are
+  visible. Preparation comments continue to hide in delivery.
+- The Notes sample demonstrates Next cues. Test the behaviour with
+  **Files > Sample scripts > Notes, a page at a time**.
 
 <a id="rc16"></a>
 

@@ -289,7 +289,10 @@ An AI agent can do the same through the local API: see
 For a talk from notes rather than a word-for-word script, choose **Notes** in
 **Reading > Mode and pace**, or put `{mode: notes}` at the top of the
 script (`{mode: points}` works too). The script shows a page at a time, with
-no scrolling.
+no automatic scrolling. In RC17, the opening line follows your reading line
+when there is room. Add `[NEXT: Page title]` at the end of each page for a
+silent preview that stays visible during delivery. Use Normal or Dimmed
+inline directions and keep the preview unquoted.
 
 - A `# heading` starts a page, with that heading as its title, and `{page}`
   starts one with no title.

@@ -1,5 +1,8 @@
 # Sightline Prompter features
 
+**RC17:** Page mode positions the opening words at the sightline when the
+page fits. Silent Next previews remain inline during delivery.
+
 **RC16:** the persistent section/recorder row docks at the top while the toolbar
 hides, returning below it on reveal. Hovering recorder controls preserves their
 position and pointer; review text keeps its place. Existing capabilities remain.

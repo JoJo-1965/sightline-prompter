@@ -10,6 +10,7 @@ import { decorateProductionNotes } from "./production-notes.js";
 import { parsePointingCue } from "./pointing-cues.js";
 
 const QUOTE_REGEX = /("[^"]+"|“[^”]+”)/;
+const PAGE_NEXT_REGEX = /^\[\s*(?:next|coming\s+next)\s*:/i;
 
 function textNodes( root, skipSelector ) {
 	const nodes = [];
@@ -50,6 +51,7 @@ function numberSections( root ) {
 function buildDirection( text ) {
 	const span = document.createElement( "span" );
 	span.className = "direction";
+	if ( PAGE_NEXT_REGEX.test( text ) && !QUOTE_REGEX.test( text ) ) span.classList.add( "page-next-cue" );
 	const pointing = parsePointingCue( text );
 	if ( pointing ) {
 		span.classList.add( "pointing-cue" );

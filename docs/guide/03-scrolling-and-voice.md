@@ -1,5 +1,10 @@
 # Scrolling and voice
 
+In RC17, Page mode places the first readable line at the saved sightline when
+the page fits. Longer pages start higher to make room for the ending. A silent
+`[NEXT: Page title]` or `[Coming next: Page title]` stays on the current page
+during delivery with Inline directions set to Normal or Dimmed.
+
 ## Direct reading-mode controls — RC13
 
 RC13: **Voice / Page / Scroll** are separate toolbar buttons.

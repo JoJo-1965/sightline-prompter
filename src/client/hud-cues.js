@@ -115,9 +115,14 @@ export function createHudCues( root, { getState, getGuide, getCursor = () => nul
 		lastMode = delivering;
 		if ( !mode || settings.directions === "hide" ) { hide(); return; }
 		const position = cursor();
+		const pageMode = doc.body.classList.contains( "points-mode" );
+		const candidates = pageMode ? cues.filter( cue =>
+			!cue.element.classList.contains( "page-next-cue" ) && cue.element.closest( ".current-section" ) &&
+			ranges[cue.anchor].startContainer.parentElement.closest( ".current-section" )
+		) : cues;
 		let selected = null;
-		for ( let i = 0; i < cues.length; i++ ) {
-			const cue = cues[i], next = cues[i + 1];
+		for ( let i = 0; i < candidates.length; i++ ) {
+			const cue = candidates[i], next = candidates[i + 1];
 			const end = Math.min( next?.section === cue.section ? next.anchor : Infinity, cue.boundary, cue.anchor + ( cue.point ? 18 : 10 ) );
 			if ( position >= Math.max( 0, cue.anchor - 2 ) && position < end ) selected = cue;
 		}

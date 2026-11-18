@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "basis": "Sightline 1.3.0 RC16 preview, documentation revision 32, 15 November 2026",
-  "date": "15 November 2026",
+  "basis": "Sightline 1.3.0 RC17 preview, documentation revision 33, 18 November 2026",
+  "date": "18 November 2026",
   "sourceBuild": "152d36f",
-  "buildVersion": "1.3.0-rc.16",
+  "buildVersion": "1.3.0-rc.17",
   "publicationStatus": "preview",
   "appRelease": "1.2.0",
   "pluginRelease": "0.2.1.7",
   "sourceUrl": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/FEATURE-GRID.md",
-  "sourceSha256": "cd2724fe3202afa12c76985f36c360495ae8d8254b995923cda3d49d6456a4dc",
+  "sourceSha256": "31ac3d62755df8b591c2b7f28f77ae85c21131a42e28877d0efccbf7e3a5bcb8",
   "support": [
     "Included",
     "Optional",
@@ -128,8 +128,8 @@
         {
           "name": "Page and talking-point mode",
           "support": "Included",
-          "options": "Notes/Page displays talking points divided by headings, explicit page breaks or plain paragraphs in unstructured scripts. Toolbar Previous/Next disable at the ends.",
-          "limits": "Pages advance through navigation controls rather than continuous speech alignment."
+          "options": "Notes/Page displays talking points divided by headings, explicit page breaks or plain paragraphs in unstructured scripts. Toolbar Previous/Next disable at the ends. The opening words follow the saved sightline when the page fits.",
+          "limits": "Silent `[NEXT: Page title]` previews remain inline during delivery with Normal or Dimmed inline directions."
         },
         {
           "name": "Start, pause and resume",
@@ -511,7 +511,7 @@
           "name": "Floating HUD cues",
           "support": "Optional",
           "options": "RC10: a gold short-cue pill above the active reading line during delivery; compact on short windows. Paused Review restores inline bracket directions.",
-          "limits": "No cue-induced script reflow; quoted Say speech and preparation notes remain distinct."
+          "limits": "No cue-induced script reflow. In Page mode, silent Next previews stay inline, leaving the HUD for delivery cues."
         },
         {
           "name": "Head-relative pointing targets",

@@ -31,8 +31,8 @@ body {
 #hud-delivery-cue svg { width: 42px; height: 42px; display: block; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
 #hud-delivery-cue.hud-cue-compact { min-height: 36px; padding: 6px 14px; gap: 8px; font-size: 20px; }
 #hud-delivery-cue.hud-cue-compact svg { width: 24px; height: 24px; }
-#md.hud-reading .direction .dir-text { display: none !important; }
-#md.hud-reading .hud-direction-only { display: none !important; }
+#md.hud-reading .direction:not(body.points-mode .page-next-cue) .dir-text { display: none !important; }
+#md.hud-reading .hud-direction-only:not(body.points-mode :has(.page-next-cue)) { display: none !important; }
 
 h1 { font-size: 175%; font-weight: bold; padding: 0; margin: 0 0 0.25em 0; }
 h2 { font-size: 150%; font-weight: bold; padding: 0; margin: 0 0 0.25em 0; }
@@ -2962,6 +2962,14 @@ body.edge-shadow #md {
 }
 
 /* --- Talking points: only the current section shows --- */
+body.points-mode #md {
+	padding-top: calc(var(--margin-top) + var(--page-inset, 0px));
+}
+
+body.points-mode #md > :has(.page-next-cue) {
+	text-wrap: pretty;
+}
+
 body.points-mode #md > *:not(.current-section) {
 	display: none;
 }

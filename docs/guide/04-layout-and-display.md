@@ -1,6 +1,15 @@
 # Layout and display
 
-This guide includes the RC16 preview corrections alongside the released layout controls.
+This guide includes RC17 Page mode and RC16 toolbar layout corrections.
+
+## Page mode and the sightline
+
+Page mode positions the opening words at your configured sightline when the
+page fits, using your eye-line setting if enabled. Longer pages start higher
+to fit above the pacing display. Silent `[NEXT: Page title]` directions stay
+visible inline during delivery when inline directions are enabled.
+
+![The Next cue fits above the pacing display during live Page mode](images/page-compact-live-rc17.png)
 
 ## Toolbar and live tools
 
