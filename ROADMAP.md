@@ -4,6 +4,10 @@ Updated 18 November 2026. **Current candidate: 1.3.0 RC17 + Stream Deck 0.2.1.7.
 Released baseline: **Sightline 1.2.0 + Stream Deck 0.2.0**. The plugin is on
 Elgato Marketplace; the public 2.0 naming decision remains separate.
 
+**Next milestone in planning: v2.1 RC1.** Start with recorded Voice regressions
+and opt-in review after a finished recording. See the
+[ranked v2.1 candidate plan](docs/PLAN-2.1-RC1.md).
+
 ## Roadmap highlights
 
 Read from top to bottom: finish the release gate, then take the development
@@ -15,9 +19,9 @@ item back. Scores and sizes are planning assessments, not delivery promises.
 | Now | [Accept and release the core candidate](#release-acceptance) | Release gate | UAT | Release acceptance | Real recording, microphone, monitor and controller checks; resolve blockers and approve publication. |
 | 1 | [Reliable Voice and commands](#recording-and-onboarding-detail) | ★★★ | M | Existing-feature fixes / UAT | Reproduce recorded misses and tracking stalls; extend regression audio. |
 | 2 | [Trustworthy take/file identity](#recording-and-onboarding-detail) | ★★★ | M | RC15 batch | Verify first takes, external recorder restarts and every actual output file. |
-| 3 | [Accurate edit-pack word timings](#recording-and-onboarding-detail) | ★★★ | M | RC15 review improvements; automation later | Extend post-record transcription, review and optional automatic processing. |
-| 4 | [Measured recording sync](#recording-and-onboarding-detail) | ★★★ | M | Validate existing; extensions later | Check file offsets, recorded sync cues and picture/sound alignment. |
-| 5 | [Accessible command training](#recording-and-onboarding-detail) | ★★★ | L | After v2 | Guided, repeatable onboarding for commands and natural speech differences. |
+| 3 | [Accurate edit-pack word timings](#recording-and-onboarding-detail) | ★★★ | M | RC15 manual review | Propose opt-in local review after Finish for [v2.1 RC1](docs/PLAN-2.1-RC1.md). |
+| 4 | [Measured recording sync](#recording-and-onboarding-detail) | ★★★ | M | Validate existing | Verify file offsets on the core candidate. Scope per-file picture-sync review for v2.1 after the automatic review flow. |
+| 5 | [Accessible command training](#recording-and-onboarding-detail) | ★★★ | L | After v2 | Design the repeatable setup exercise for v2.1. Plan its first implementation after RC1. |
 | 6 | [Easier local MCP setup](#smaller-connections-and-diagnostics-work) | ★★ | S | RC15 batch | Broaden client examples and explain capability discovery. |
 | 7 | [Useful opt-in diagnostics](#smaller-connections-and-diagnostics-work) | ★★ | M | RC15 batch | Make troubleshooting easier while keeping scripts, media and secrets private. |
 | 8 | [Demo capture prototype](#after-the-core-release-product-demos-and-demo-mode) | ★★ | M | After v2 | OBS camera/screen masters, input events, named steps and two-pass handover; optional Playwright runner. |
@@ -29,6 +33,7 @@ numbered queue. Small ready ★★ work comes before the demo prototype; the
 complete module follows remaining ready ★★/S–M work. ★ extras come last.
 
 **Navigation:** [release acceptance](#release-acceptance) ·
+[v2.1 RC1 plan](docs/PLAN-2.1-RC1.md) ·
 [recording and onboarding detail](#recording-and-onboarding-detail) ·
 [demo plan](#after-the-core-release-product-demos-and-demo-mode) ·
 [later candidates](#later-connections-and-platform-delivery) ·
@@ -84,8 +89,9 @@ feature backlog; see [mapping and migration](docs/CONTROLLER-COMPATIBILITY.md).
 - [ ] Choose the public version and obtain publication sign-off. Marketplace
   submission of the newer companion is a separate release step.
 
-See [RC16 UAT](docs/uat/1.3.0-RC16.md) and the
-[detailed acceptance register](#candidate-acceptance-register).
+See [RC17 Page mode UAT](docs/uat/1.3.0-RC17.md), the
+[short recording retest](docs/uat/1.3.0-RC15.md#short-retest-after-the-existing-production-recording)
+and the [detailed acceptance register](#candidate-acceptance-register).
 
 ## Recording and onboarding detail
 
@@ -278,7 +284,7 @@ camera, recorder or controller acceptance.
 This section records delivered work and candidate history. It does not set
 development priority. Earlier RC descriptions describe those builds; use the
 [cumulative 1.3.0 notes](docs/RELEASE-1.3.0.md) for superseding corrections and
-the [current feature grid](docs/FEATURE-GRID.md) for the RC14 reference.
+the [current feature grid](docs/FEATURE-GRID.md) for the RC17 reference.
 [Earlier roadmaps](docs/ROADMAP-HISTORY.md) remain archived.
 
 ### Published on Elgato Marketplace

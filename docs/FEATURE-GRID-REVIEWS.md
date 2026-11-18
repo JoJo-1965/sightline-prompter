@@ -657,3 +657,9 @@ release, Marketplace submission or live website deployment is implied.
 Updated the Page and HUD rows, help, Notes example and layout guides. The
 276-capability total and companion contract are retained. Verified live Page
 mode at desktop and 1024 by 600 sizes.
+
+## v2.1 RC1 planning
+
+The ranked roadmap now links to the proposed v2.1 RC1 scope and acceptance
+cases. This is a planning update with no capability change. The RC17 feature
+grid and its exports remain the reference for the built candidate.
