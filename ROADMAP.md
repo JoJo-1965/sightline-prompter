@@ -1,8 +1,8 @@
 # Sightline Prompter roadmap
 
-Updated 3 December 2026. **Sightline 2.0.0 is in release preparation.**
-The last published build is **1.2.0**. Stream Deck companion **0.2.0** is on
-Elgato Marketplace. The 0.2.1.7 companion remains a separate candidate.
+Updated 3 December 2026. [**Sightline 2.0.0 is released**](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.0).
+The release includes the [Stream Deck 0.2.1.7 direct download](https://github.com/JoJo-1965/sightline-prompter/releases/download/v2.0.0/Sightline-StreamDeck-0.2.1.7.streamDeckPlugin).
+Elgato Marketplace still carries companion **0.2.0**.
 
 **Next milestone in planning: v2.1 RC1.** Start with recorded Voice regressions,
 a complete local recording setup and opt-in review after Finish. See the
@@ -10,18 +10,18 @@ a complete local recording setup and opt-in review after Finish. See the
 
 ## Roadmap highlights
 
-Read from top to bottom: finish the release gate, then take the development
-queue in priority order. Value first, then effort; prerequisites can hold an
-item back. Scores and sizes are planning assessments, not delivery promises.
+Read from top to bottom. Support the shipped release while working through
+the development queue by value, then effort. Prerequisites can hold an item
+back. Scores and sizes are planning assessments.
 
 | Order | Outcome | Value | Size | v2 scope | Position / next step |
 | --- | --- | --- | --- | --- | --- |
-| Now | [Accept and release the core candidate](#release-acceptance) | Release gate | UAT | Release acceptance | Real recording, microphone, monitor and controller checks; resolve blockers and approve publication. |
+| Now | [Support the 2.0.0 release](#release-acceptance) | Follow-up | UAT | 2.0.0 | Triage recording, microphone, display and controller reports. Track Elgato submission separately. |
 | 1 | [Reliable Voice and commands](#recording-and-onboarding-detail) | ★★★ | M | Existing-feature fixes / UAT | Reproduce recorded misses and tracking stalls; extend regression audio. |
 | 2 | [Trustworthy take/file identity](#recording-and-onboarding-detail) | ★★★ | M | RC15 batch | Verify first takes, external recorder restarts and every actual output file. |
 | RC1 prep | [Local recording readiness](docs/PLAN-2.1-RC1.md#local-recording-setup) | ★★★ | M | v2.1 RC1 proposal | Capture 15 seconds of empty-room video for the assembler. Check room noise, voice and head position in Prepare to record. |
 | 3 | [Accurate edit-pack word timings](#recording-and-onboarding-detail) | ★★★ | M | RC15 manual review | Propose opt-in local review after Finish for [v2.1 RC1](docs/PLAN-2.1-RC1.md). |
-| 4 | [Measured recording sync](#recording-and-onboarding-detail) | ★★★ | M | Validate existing | Verify file offsets on the core candidate. Scope per-file picture-sync review for v2.1 after the automatic review flow. |
+| 4 | [Measured recording sync](#recording-and-onboarding-detail) | ★★★ | M | Validate existing | Verify file offsets on real recordings. Scope per-file picture-sync review for v2.1 after the automatic review flow. |
 | 5 | [Accessible command training](#recording-and-onboarding-detail) | ★★★ | L | After v2 | Design the repeatable setup exercise for v2.1. Plan its first implementation after RC1. |
 | 6 | [Easier local MCP setup](#smaller-connections-and-diagnostics-work) | ★★ | S | RC15 batch | Broaden client examples and explain capability discovery. |
 | 7 | [Useful opt-in diagnostics](#smaller-connections-and-diagnostics-work) | ★★ | M | RC15 batch | Make troubleshooting easier while keeping scripts, media and secrets private. |
@@ -40,16 +40,14 @@ complete module follows remaining ready ★★/S–M work. ★ extras come last.
 [later candidates](#later-connections-and-platform-delivery) ·
 [research](#longer-term-exploration-platform-and-commercial-model) ·
 [completed and preview reference](#completed-and-preview-reference).
-Release-by-release changes belong in the [grouped release notes](docs/RELEASE-1.3.0.md).
+See the [2.0.0 release notes](docs/RELEASE-2.0.0.md) and the [RC history](docs/RELEASE-1.3.0.md).
 
 ## V2 release scope
 
-The current RC contains the accumulated prompting, authoring, HUD, recording
-review, controller and local MCP features. **Joanne requested the bounded batch
-for items 2, 3, 6 and 7.** RC15 implements those additions; physical acceptance
-and any reproducible correctness fixes remain release work. Item 3 covers the
-existing explicit recorded-audio workflow, with automatic post-stop processing
-deferred. Items 4 and 5 retain their separate future extensions.
+Sightline 2.0.0 includes the prompting, authoring, HUD, recording review,
+controller and local MCP features delivered through RC18. RC15 added the
+bounded work for items 2, 3, 6 and 7. The shipped recorded-audio workflow
+starts on request. Opt-in processing after Finish is planned for v2.1.
 
 This scope adds no full training loop, advanced sync analysis or Demo mode.
 See [RC15 scope and acceptance](docs/uat/1.3.0-RC15.md) and the
@@ -69,10 +67,10 @@ standing rules; release numbers do not determine priority.
 
 ## Release acceptance
 
-On 3 December 2026 Joanne signed off RC18 after using Sightline to record
-and chose **2.0.0** as the public version. The approved candidate includes
-the Windows edge-to-edge Riverside fix. The checks below retain their
-individual evidence and packaging remains part of release preparation.
+On 3 December 2026 Joanne signed off RC18 after using Sightline to record.
+That build became 2.0.0 with the Windows edge-to-edge Riverside fix. GitHub
+CI passed for Windows x64, Apple silicon macOS and Linux. The release
+downloads, companion checksum and updated website were verified.
 
 RC15's recording evidence/setup batch and RC14's controller/API/MCP work are implemented, including the
 optional Call overlay preset and companion 0.2.1.7. Existing profiles and action
@@ -82,27 +80,26 @@ feature backlog; see [mapping and migration](docs/CONTROLLER-COMPATIBILITY.md).
 - [x] Review the existing 22-section production recording and its logs. The
   recorded Retake/tracking issues informed the earlier corrections; see the
   [recorded reliability review](docs/uat/VOICE-RELIABILITY-2026-11-12.md).
-- [ ] Run the short current-RC regression checks: Voice start/resume, section
-  changes, Retake, quick edits, OBS outputs and take/file association. Use the
-  existing production recording as evidence; a new full performance is not
-  required solely to repeat release acceptance.
+- [ ] Extend real-device regression coverage after release. Check Voice
+  start/resume, section changes, Retake, quick edits, OBS outputs and take/file
+  association. The existing production recording remains useful evidence.
 - [ ] Check the actual microphone, sound checks, framing and multi-monitor
   window/toolbar behaviour; investigate any repeatable level change.
 - [ ] Check Stream Deck, pad/phone, API and MCP on the devices and clients used
   in practice; preserve existing buttons, profiles, settings and slots.
 - [x] Verify the edge-to-edge Windows overlay with Riverside. Camera previews
   stayed visible and the bright border disappeared in maximise and fullscreen.
-  Keep the fix for release. See the [Riverside check](docs/uat/RC18-RIVERSIDE-EDGE-TO-EDGE.md).
-- [ ] Resolve release-blocking findings and finish documentation, screenshots,
-  feature-grid, samples and JL publication review as one batch.
+  See the [Riverside check](docs/uat/RC18-RIVERSIDE-EDGE-TO-EDGE.md).
+- [x] Publish 2.0.0 and the companion direct download. Deploy the updated
+  JL page, screenshots, install guide and feature downloads.
 - [x] Add campaign tags to **What's new and download** in RC18. Use the offered
   release as the campaign and identify the startup and Settings links separately.
 - [ ] After a build with the new link ships, check its tagged visits in JL site
   analytics. The 1.2.0 notice opens GitHub directly, so use GitHub's per-release
-  download totals for the upcoming launch.
-- [x] Choose the public version. Signed-off RC18 becomes Sightline 2.0.0.
-- [ ] Verify final packages and obtain approval to publish the app.
-  Marketplace submission of the newer companion is a separate step.
+  download totals for the 2.0.0 launch.
+- [ ] **Elgato submission: Waiting for sign-in.** Resume after confirming
+  Maker Console access. Submit 0.2.1.7 to the existing listing with automatic
+  publication off.
 - [ ] Configure GA4 for Joanne's Ko-fi page as a release analytics follow-up.
   Check whether a web stream is already connected, then connect a Ko-fi web
   stream if needed. Open **Support on Ko-fi** from RC18 and verify that Traffic
@@ -119,7 +116,7 @@ Priorities **1–5**, in the same order as the highlights. Existing RC1 review
 and alignment tools provide the starting point; these rows describe remaining
 work. Scope and acceptance evidence stay together. Items 2 and 3 now have an
 RC15 implementation; automated processing and broader review controls remain
-follow-ups, while physical correctness checks belong in release acceptance.
+follow-ups. Use real-device results to prioritise any corrective work.
 
 | Topic | Next work | Acceptance evidence |
 | --- | --- | --- |
@@ -151,8 +148,7 @@ remote/cloud MCP and authentication are separate later candidates.
 prototype is **★★ / M**; the complete module is **★★ / L**. Begin after the core
 release, higher-value recording/onboarding work and smaller ready improvements.
 The prototype must prove the workflow before the full module proceeds.
-No delivery version or date is committed; a possible public 2.0 name is a
-separate release decision.
+Demo mode has no committed release version or date.
 
 Keep the capture/event/effects engine modular while sharing Sightline's
 scripts, takes, recording state, edit-pack clock, OBS, API/MCP and existing
@@ -304,7 +300,7 @@ camera, recorder or controller acceptance.
 This section records delivered work and candidate history. It does not set
 development priority. Earlier RC descriptions describe those builds; use the
 [cumulative 1.3.0 notes](docs/RELEASE-1.3.0.md) for superseding corrections and
-the [current feature grid](docs/FEATURE-GRID.md) for the RC17 reference.
+the [current feature grid](docs/FEATURE-GRID.md) for the 2.0.0 reference.
 [Earlier roadmaps](docs/ROADMAP-HISTORY.md) remain archived.
 
 ### Published on Elgato Marketplace
@@ -312,8 +308,8 @@ the [current feature grid](docs/FEATURE-GRID.md) for the RC17 reference.
 - [x] **9 November 2026: Stream Deck plugin 0.2 published.**
   [Open the Marketplace listing](https://marketplace.elgato.com/product/sightline-prompter-34676f28-e2e5-422d-9b48-e03dfd80bebe).
   This is the released 0.2.0 companion; Elgato displays its version as 0.2.
-  Direct downloads remain available. Newer 0.2.1 candidate builds require
-  their own validation and submission; they are not part of this publication.
+  The 0.2.1.7 direct download is available alongside Sightline 2.0.0.
+  Its Marketplace submission is **waiting for sign-in**.
 
 ### Shipped in 1.2.0
 
@@ -440,9 +436,8 @@ acceptance remain required. See [RC4 notes](docs/RELEASE-1.3.0-rc.4.md).
 
 ### Candidate acceptance register
 
-These implementation details remain available for acceptance and investigation.
-They are not queued again as new features. Platform and hardware findings can
-still create release-blocking fixes.
+These checks document platform and hardware coverage for shipped work.
+Use new findings to prioritise maintenance for the next releases.
 
 | Topic | Implemented scope / follow-up | Acceptance evidence |
 | --- | --- | --- |
@@ -454,7 +449,7 @@ still create release-blocking fixes.
 | Sightline wake word | Add Sightline as a selectable wake word, retaining the current selection and the existing command set. | Selected-word and split-result tests, settings persistence, consistent help/listening labels, product-name narration guards and real microphone UAT. See the [next-RC queue](docs/uat/1.3.0-RC11-FEEDBACK.md#sightline-wake-word). |
 | Microphone level stability | Prepared explicit AGC-off speech/wake capture and selected-mic test metering for the next candidate; included in RC12. | Fake-device default/selected/fallback/permission tests pass. Verify applied stream settings and actual Windows input level alongside other audio apps; the reported 71-to-62 change is not yet attributed. |
 | Heading-aligned section starts | Source correction prepared: automatic Voice advance, Go and restored boundary targets honour Start from section heading. Native checks pass with the option on and off; included in RC12; earlier packages stay frozen. | Check heading/body positioning across start, navigation, soft boundaries, quick-edit resume and Retake, with correct take identity. See the [RC11 feedback queue](docs/uat/1.3.0-RC11-FEEDBACK.md#align-section-starts-to-the-heading). |
-| Stream Deck companion 0.2.1 | Candidate 0.2.1.7 includes Virtual/device profiles, shared icons, grouped controls and optional Call overlay imports. Published 0.2.0 actions and existing profiles remain compatible. | Physical import/key/dial checks, full layout visibility, retained profiles and OBS permission/hold checks remain part of acceptance. See the [compatibility contract](docs/CONTROLLER-COMPATIBILITY.md). |
+| Stream Deck companion 0.2.1.7 | The GitHub download includes Virtual/device profiles, shared icons, grouped controls and optional Call Overlay imports. Existing profiles and 0.2.0 actions remain compatible. | Extend physical import, key and dial coverage and check OBS permissions and Finish hold. See the [compatibility contract](docs/CONTROLLER-COMPATIBILITY.md). |
 | Quick script edits — RC11 candidate | Implemented paused paragraph Save/Cancel, visible breaks, source persistence and refreshed tracking. Ctrl+E retains the full editor. | Native checks cover source preservation, external conflicts, duplicates, read-only samples, playback gates and held Voice resume. Human microphone UAT remains. |
 | Framing | Gather feedback on target/crop consistency, movement advice and native toolbar stacking on real multi-screen setups | Camera/projector tests across Windows, Mac and Linux; preserve manual fallback |
 | Documentation | Keep current screenshots, topic-based notes, samples, feature grid and JL copy in the same deployment review | Versioned source, checked links and exported-file consistency |

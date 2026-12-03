@@ -1,10 +1,10 @@
 # Sightline v2.1 RC1 roadmap
 
-**Draft scope for the next milestone.** RC17 is in v2 release acceptance.
+**Draft scope for the next milestone.** Start from the shipped Sightline 2.0.0.
 Use the same priority numbers and value bands as the
 [main roadmap](../ROADMAP.md#roadmap-highlights). The two tracks can proceed
 in parallel. Fix any reproducible v2 blocker on the v2 release line and carry
-the fix forward to v2.1. Base the first v2.1 candidate on the accepted v2 build.
+the fix forward to v2.1.
 
 **First candidate outcome.** Prepare the room, framing and sound for a local
 recording in one workflow. After Finish, Sightline can prepare a local audio
@@ -13,7 +13,7 @@ recorder cases to verify both ends of the workflow.
 
 | Sequence | Existing priority | Value and size | Scope | Evidence to move on |
 | --- | --- | --- | --- | --- |
-| Before the RC1 build | V2 release acceptance | UAT | Run the short Voice, OBS, microphone, display and controller checks. Resolve reproducible blockers and establish the v2 baseline. | Short real recording with the expected takes and output files. Use the existing production evidence for full sessions. |
+| Before the RC1 build | 2.0.0 baseline | UAT | Replay short Voice, OBS, microphone, display and controller checks on the shipped app. Use repeatable failures to focus fixes. | Short real recording with the expected takes and output files. Use the existing production evidence for full sessions. |
 | 1 | **1 · Voice and commands** | ★★★ / S for this slice | Add a small recorded regression set for Next section, Retake and Finish. Capture a fresh repro if a case lacks usable audio and compare the intended action with what the recogniser does. | Known examples replay through the recogniser. Check action, section and timing, and check that ordinary script speech does not start or stop the recorder. |
 | 2 | **2 · Match takes to files** | Dependency | Reuse the existing recording associations for the automation trigger and test late Stop, restart and uncertain continuity. | Analysis starts for the finished session with its own finalised scratch audio and take log. A late event cannot point it at the next session. |
 | 3 | **RC1 prep · Local recording readiness** | ★★★ / M | Capture a 15-second empty-room clip alongside the existing room noise, voice, head position and test recording steps. | Review the clip from the selected source and confirm that the edit pack identifies it as the background plate for that setup. |
