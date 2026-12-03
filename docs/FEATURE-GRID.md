@@ -1,15 +1,14 @@
 # Sightline Prompter feature grid
 
-**Review basis: Sightline 1.3.0 RC18 preview, documentation revision 34, 21 November 2026.**
-**Build version:** `1.3.0-rc.18` · **Publication status:** Preview
+**Review basis: Sightline 2.0.0, documentation revision 35, 3 December 2026.**
+**Build version:** `2.0.0` · **Publication status:** Released
 
-**Maintained source:** [Feature grid](https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/FEATURE-GRID.md)
+**Maintained source:** [Feature grid](https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/FEATURE-GRID.md)
 
-This grid describes the RC18 preview, including tagged update and Ko-fi links
-and the RC17 Page mode corrections built from `2d8068f`, with companion Stream
-Deck plugin **0.2.1.7** candidate. The build manifest records the RC18 packaging details.
-The public app release remains **1.2.0**; this document
-does not certify an individual recording setup.
+Sightline 2.0.0 is built from `92f9c90`, the signed-off RC18 source with
+the current release workflow. The public app release remains **2.0.0** for
+this feature reference. Stream Deck plugin **0.2.0** is the published
+companion. Rows that require 0.2.1.7 identify the separate candidate.
 
 **RC6 corrections:** bare and timed `{pause}` directives apply only to Scroll;
 Voice follows naturally, including linked recording. RC10 supersedes the former Voice `{stop}` hold; Scroll still holds. Paused review leaves opening comments clear of the floating
@@ -50,8 +49,7 @@ notes column. Each section links to the detailed instructions and limitations.
 configuration or an optional download; **Dependent** needs external software,
 hardware or a service; **Limited** has a material qualification; **Not included**
 is outside the current product. These labels describe capability, not a test
-result. Options marked “RC1 preview” require this candidate and are not part
-of the stable 1.2.0 installer. Published and preview versions remain distinct.
+result. Companion requirements are listed on individual rows.
 
 **RC13 additions:** direct Voice / Page / Scroll buttons and paragraph pages;
 recoverable Clean view with native guide suppression; visible Click-through and
@@ -73,7 +71,7 @@ Reference: [Getting started](guide/01-getting-started.md) and [Policies](POLICIE
 | Product type | Included | Desktop teleprompter with a translucent script overlay, voice control and production metadata. | A separate recording application or camera supplies the production video. |
 | Price and account | Included | Sightline Prompter is free to download and use, with no required Sightline account or subscription. | Optional third-party services can have their own charges and accounts. |
 | App source and licence | Included | Public GitHub source under the MIT licence; adapted from Electron Teleprompter. | Preserve applicable copyright and licence notices when redistributing. |
-| Desktop platforms | Included | Windows, macOS Apple silicon and Intel, and Linux distribution targets. | Physical hardware validation varies by platform; macOS hardware and VoiceOver checks remain outstanding. |
+| Desktop platforms | Included | Windows x64, macOS Apple silicon and Linux installers. | The 1.2.0 release has an Intel Mac installer. Hardware validation varies by platform. |
 | Local desktop operation | Included | Ordinary reading, editing and steady prompting run on the computer. | First downloads, updates, linked documents and online services require connectivity. |
 | Packaged installation | Included | Downloadable desktop packages; Windows installer and app branding. | Signing and operating-system security prompts are described in the installation guide. |
 | Windows process identity | Included | Short Sightline Prompter name in packaged Windows metadata. | Existing installed releases need an updated build to change their process description. |
@@ -139,7 +137,7 @@ Reference: [Writing scripts](guide/02-scripts.md).
 | Built-in Markdown editor | Included | CodeMirror editor, preview toggle, save, Save as and unsaved-change prompts. | The app does not replace a full collaborative document suite. |
 | Editor insertion tools | Included | RC13: Ctrl+E > Insert… offers 41 templates in six visible groups for directions, pointing, notes/headings, pacing, recording/audio and app codes. Insert at cursor or replace selection; values remain selected; Undo and Save work normally. | Uses existing directive syntax. Protected samples need Save a copy. Inserting/saving codes does not execute them or enable interfaces. |
 | Plain-text Auto format | Included | RC13: preview whole script or selected plain passage, add an opening heading and short paragraphs; optional sections/pages, breathing cue, sound checks and pace. | Preserves original words, punctuation and order. Existing markup is protected. Apply changes the editor; Undo and Save remain explicit. No recorder command or forced pause is added. |
-| Quick paragraph edit | Included | RC11 preview: double-click a spoken paragraph while paused. Enter inserts a visible break; Ctrl+Enter saves; Escape cancels. Source formatting and reading position are retained. | Saved Markdown/text only; samples need Save a copy. External conflicts block Save and preserve the draft. Use the full editor for other blocks or larger changes. |
+| Quick paragraph edit | Included | double-click a spoken paragraph while paused. Enter inserts a visible break; Ctrl+Enter saves; Escape cancels. Source formatting and reading position are retained. | Saved Markdown/text only; samples need Save a copy. External conflicts block Save and preserve the draft. Use the full editor for other blocks or larger changes. |
 | External editing | Included | Watch an opened file and refresh when it changes externally. | Watching pauses during built-in editing to avoid conflicting edits. |
 | Script slots | Included | Nine quick-access slots, recent files and switching controls. RC11 uses a compact Slot 1–9 picker at 1100 pixels wide or less; wide windows retain numbered buttons. Ctrl+1…9 works in both layouts. | A slot points to its script; clearing a slot is separately confirmed. |
 | Slot clearing protection | Included | Confirmation before clearing an occupied slot. | Keep source files backed up independently of slot assignments. |
@@ -156,7 +154,7 @@ Reference: [Script directives](SCRIPT-DIRECTIVES.md) and [AI script brief](AI-SC
 | Ordinary scripts | Included | Read a script without adding compulsory application directives. | Optional directions add workflow control when needed. |
 | Sections and IDs | Included | Structured headings organise navigation, takes, targets and handover. | Stable section identity helps an editor match the recording script. |
 | Short delivery cues | Included | Square-bracket notes such as `[smile]`, `[think]` or `[point]` remain available inline. | Unquoted direction words are excluded from spoken word counts and alignment. |
-| Pointing and graphic intent | Included | RC3 preview: `[point left: graphic-label]`, right/up/down, diagonals and centre. Uses existing inline appearance controls; optional labels remain silent even in quotes. | Directions mean the presenter's own sides. Section-body cues are captured with the script and take; the editor verifies gesture and recorded orientation. No automatic asset insertion or gesture detection. |
+| Pointing and graphic intent | Included | `[point left: graphic-label]`, right/up/down, diagonals and centre. Uses existing inline appearance controls; optional labels remain silent even in quotes. | Directions mean the presenter's own sides. Section-body cues are captured with the script and take; the editor verifies gesture and recorded orientation. No automatic asset insertion or gesture detection. |
 | Quoted spoken cues | Included | `[Say: "Section one"]` distinguishes words intended to be spoken. | Quoted words are included in the spoken script; do not use this form for silent instructions. |
 | Long production comments | Included | HTML comments hold preparation instructions; visible while paused and hidden during delivery. RC6 leaves opening comments clear of floating session controls, including wrapped rows. | All comment contents, including quoted words and directive examples, are excluded from speech tracking and command execution. |
 | Direction display | Optional | Normal, dimmed or hidden bracket directions; quoted spoken words remain visible. | RC3 pointing labels stay silent, including quotes. Long production comments follow the separate paused/delivering rule. |
@@ -288,14 +286,14 @@ Reference: [Stream Deck installation, permissions and profiles](guide/06-remotes
 
 | Capability | Availability | Options and behaviour | Dependencies and limits |
 | --- | --- | --- | --- |
-| Companion plugin | Dependent | RC2 preview companion 0.2.1.1, paired with the app's supported control contract; stable companion remains 0.2.0. | Requires Elgato Stream Deck software; the companion is an optional installation. |
-| Grouped controller functions | Optional | RC2 preview: related new assignments use a Function selector and function-specific key artwork; all 34 published key/dial UUIDs remain registered. Companion 0.2.1.7 extends Display with Clean view/On top and adds 25 separate Call Overlay RC14 imports. | No compulsory conversion or automatic profile switch; legacy settings, states and custom images retain their rules. |
-| Controller preparation workflow | Optional | RC2 preview: Prepare, combined room/voice check, test start/stop/play, detected draft lock, recording-reference restore/save and return after a break. | Explicit input enablement and existing framing/audio/test acceptance still apply; no automatic pass. Available from Stream Deck and shared pad/phone/mapped inputs. |
-| Explicit controller reading modes | Optional | RC2 preview: Notes, Voice or Scroll; cycle skips disabled voice interfaces. Again reuses the current-section retake operation. | Pause before changing mode. Authored Notes supplies the initial choice; explicit mode controls can override it for the open script. Existing action IDs are retained; the legacy two-mode action uses the shared Voice/Scroll selector. |
-| Configurable Adjustment dial | Optional | RC2 preview: pace, text size, manual scroll, sections or backing, with visible press/tap behaviour. | Existing six dial UUIDs retain behaviour. New Sections turns move once per event; pace/size repeat up to five steps. Requires a dial-capable device. |
-| Workflow status and review keys | Optional | RC2 preview: recorder/framing/preparation display, optional press, open current logged review and export a reviewed edit pack. | New displays default to no press. Export requires matching analysis and destination selection; no automatic transcription/model download. |
-| Virtual RC profiles | Optional | RC2 preview: separate on-screen Virtual 8 × 5 and Plus layouts; existing standard/OBS profiles remain available. | Import explicitly. Virtual device type 11 is separate from MCP Deck type 14. |
-| Explicit recorder utilities | Dependent | RC2 preview: separate OBS pause and resume functions with confirmed-state feedback. | OBS enabled, connected and recording controls permitted; ordinary prompting pause retains its configured behaviour. |
+| Companion plugin | Dependent | Published companion 0.2.0 pairs with the app. Preview profiles and newer plugin functions require the separate 0.2.1.7 candidate. | Requires Elgato Stream Deck software; the companion is an optional installation. |
+| Grouped controller functions | Optional | related new assignments use a Function selector and function-specific key artwork; all 34 published key/dial UUIDs remain registered. Companion 0.2.1.7 extends Display with Clean view/On top and adds 25 separate Call Overlay RC14 imports. | No compulsory conversion or automatic profile switch; legacy settings, states and custom images retain their rules. |
+| Controller preparation workflow | Optional | Prepare, combined room/voice check, test start/stop/play, detected draft lock, recording-reference restore/save and return after a break. | Explicit input enablement and existing framing/audio/test acceptance still apply; no automatic pass. Available from Stream Deck and shared pad/phone/mapped inputs. |
+| Explicit controller reading modes | Optional | Notes, Voice or Scroll; cycle skips disabled voice interfaces. Again reuses the current-section retake operation. | Pause before changing mode. Authored Notes supplies the initial choice; explicit mode controls can override it for the open script. Existing action IDs are retained; the legacy two-mode action uses the shared Voice/Scroll selector. |
+| Configurable Adjustment dial | Optional | pace, text size, manual scroll, sections or backing, with visible press/tap behaviour. | Existing six dial UUIDs retain behaviour. New Sections turns move once per event; pace/size repeat up to five steps. Requires a dial-capable device. |
+| Workflow status and review keys | Optional | recorder/framing/preparation display, optional press, open current logged review and export a reviewed edit pack. | New displays default to no press. Export requires matching analysis and destination selection; no automatic transcription/model download. |
+| Virtual RC profiles | Optional | separate on-screen Virtual 8 × 5 and Plus layouts; existing standard/OBS profiles remain available. | Import explicitly. Virtual device type 11 is separate from MCP Deck type 14. |
+| Explicit recorder utilities | Dependent | separate OBS pause and resume functions with confirmed-state feedback. | OBS enabled, connected and recording controls permitted; ordinary prompting pause retains its configured behaviour. |
 | Supported desktop hosts | Dependent | Plugin host support for Windows and macOS. | The Linux app does not imply an official Elgato Linux host. |
 | Keys, Mobile and Pedal | Included | Ready-made profiles for supported Stream Deck models, including Mobile and Pedal. | Requires the corresponding Elgato hardware/software entitlement where applicable. |
 | Stream Deck + dials | Included | Dial-based controls for supported reading and framing adjustments. | Requires Stream Deck + and the appropriate action configuration. |
@@ -356,8 +354,8 @@ Reference: [Sound check and scratch audio](guide/05-recording-a-take.md) and [Pr
 | Physical camera lip sync | Limited | Use visible/audible claps and inspect camera/mic recordings; compare later references for drift. | No automatic verified camera latency estimate or universal sync correction is claimed. |
 | Sync adjustment | Dependent | Apply verified offsets in OBS or in the external edit workflow. | Sightline metadata is a timing aid; validate the result by looking and listening. |
 
-| Measured file offsets | Optional | RC1 preview: compare three audio windows for each master/clean-camera file; record method, scores, drift, source hashes and a session offset. | Optional local Python runtime. Ambiguous matches remain uncertain; audio alignment does not establish picture sync. |
-| Recorder-start sync reminder | Optional | RC1 preview: remind after confirmed recording when a recorded slate route is unavailable. | No automatic clap verification or picture-sync pass. Prompter and recorder state remain separate. |
+| Measured file offsets | Optional | compare three audio windows for each master/clean-camera file; record method, scores, drift, source hashes and a session offset. | Optional local Python runtime. Ambiguous matches remain uncertain; audio alignment does not establish picture sync. |
+| Recorder-start sync reminder | Optional | remind after confirmed recording when a recorded slate route is unavailable. | No automatic clap verification or picture-sync pass. Prompter and recorder state remain separate. |
 
 ## 14 · Takes, logs and production handover
 
@@ -376,7 +374,7 @@ Reference: [Take log and edit pack](guide/05-recording-a-take.md) and [Productio
 | Edit marks | Included | `edit-marks.csv` and `edit-marks.json`, including markers, pauses and rereads where available. | Suggestions and recognition-derived boundaries need editorial review. |
 | Draft captions | Optional | `captions.srt` and `captions.vtt`, built from available aligned speech/script data. | Review text and timing before publication; not a guaranteed verbatim transcript. |
 | Script snapshot files | Included | `script-snapshots.json` plus numbered source snapshots tie words, IDs and cues to the recording. | Later edits to the source file do not replace the captured version. |
-| Production cue files | Included | RC3 preview: `production-cues.json`, CSV and human instructions retain authored cues plus per-take occurrences and keeper selection, with nearby spoken anchors. | Only exported for captured structured cues. Reviewed transcript anchors take priority; live estimates require review, unavailable time is null. Timing does not prove a gesture. |
+| Production cue files | Included | `production-cues.json`, CSV and human instructions retain authored cues plus per-take occurrences and keeper selection, with nearby spoken anchors. | Only exported for captured structured cues. Reviewed transcript anchors take priority; live estimates require review, unavailable time is null. Timing does not prove a gesture. |
 | Recorded sync export | Included | `recorded-sync.json` preserves reference IDs, routing and take/recording links. | Reference metadata does not certify the physical camera/microphone path. |
 | Head-guide export | Included | `head-guide.json` includes Ideal, Actual, saved reference and window geometry. | Reference save/restore is included in 1.2.0. |
 | Rehearsal export | Included | `rehearsal-coach.json` provides the available coaching report. | No performance score or automatic keeper reassignment is produced. |
@@ -384,10 +382,10 @@ Reference: [Take log and edit pack](guide/05-recording-a-take.md) and [Productio
 | External recording collection | Limited | Main OBS filename is resolved when reported; collect video, clean camera and clean mic masters separately. | The edit pack does not automatically locate or bundle every external recording file. |
 | Automatic finished video | Not included | Logs and edit packs support a human or an external editing agent. | Sightline does not render a finished promotional film or automatically edit the production master. |
 
-| Local post-record transcript | Optional | RC1 preview: explicitly transcribe the selected reference audio with local faster-whisper small.en; progress, cancellation and recording guard. | Separate Python environment and cached English model; about 500 MB model download. No automatic post-stop job or cloud upload. |
-| Timed transcript import | Optional | RC1 preview: import word/start/end or w/s/e JSON; choose session clock or provide a file offset. | Ordered finite word times required. No Python needed; an imported transcript still needs review. |
+| Local post-record transcript | Optional | explicitly transcribe the selected reference audio with local faster-whisper small.en; progress, cancellation and recording guard. | Separate Python environment and cached English model; about 500 MB model download. No automatic post-stop job or cloud upload. |
+| Timed transcript import | Optional | import word/start/end or w/s/e JSON; choose session clock or provide a file offset. | Ordered finite word times required. No Python needed; an imported transcript still needs review. |
 | Recorded delivery comparison | Optional | RC15: separate adjacent take windows, explicit unavailable transcript coverage and Recompare saved transcript, retaining substitutions/insertions/omission candidates and listening links. | No later-take borrowing, confirmed misread or automatic keeper changes. Requires timed words; recompare does not download models or retranscribe. |
-| Command cut ranges | Optional | RC1 preview: post-record start/end ranges for recognised or missed attempts, with available live callback outcomes. | Review before cutting quoted commands. Legacy execution may be unknown; live callback times remain estimates and raw speech tracing stays opt-in. |
+| Command cut ranges | Optional | post-record start/end ranges for recognised or missed attempts, with available live callback outcomes. | Review before cutting quoted commands. Legacy execution may be unknown; live callback times remain estimates and raw speech tracing stays opt-in. |
 
 ## 15 · Script review and rehearsal coaching
 
@@ -451,7 +449,7 @@ Reference: [Settings](guide/07-settings.md), [Screenshot gallery](guide/settings
 | Credits and attribution | Included | Product credits and attribution grouped in About. | Third-party licence notices still accompany their relevant distributions. |
 | Accessibility support | Limited | Keyboard access, readable fonts, contrast themes, contextual explanations and consistent panels. | Manual screen-reader/magnification checks remain; no full accessibility-conformance claim. |
 
-| Guided coach marks | Optional | RC1 preview: first-use offer; rerun from Getting started or Help; Next/Back, Skip, Escape and Finish; skip disabled integrations. | Navigation only: no Apply, device activation or model download. Pause prompting and finish recording before the tour. |
+| Guided coach marks | Optional | first-use offer; rerun from Getting started or Help; Next/Back, Skip, Escape and Finish; skip disabled integrations. | Navigation only: no Apply, device activation or model download. Pause prompting and finish recording before the tour. |
 
 ## 18 · Privacy, diagnostics and review qualifications
 
@@ -467,7 +465,7 @@ Reference: [Privacy and accessibility policies](POLICIES.md) and [Acceptance wal
 | Session microphone/command/OBS diagnostics | Optional | RC15: Debug status shows actual input/processing, listening, recent resolved/missed command words/results and separate OBS states. Clear or ten-minute expiry removes recent command words. | Session-only; no new microphone/capture request, persistent command trace, support-log word inclusion or automatic upload. Ordinary script speech is not retained by this panel. |
 | Recording-state honesty | Included | Confirmed stopped/recording/paused states are distinct from unknown/disconnected. | UI state cannot certify that the resulting picture/audio is usable. |
 | Hardware acceptance | Limited | Walkthrough covers real camera, mic, controls, clean tracks, sync and output inspection. | Local automated tests do not replace camera/mic and physical-control testing. |
-| Release and reference basis | Included | This grid describes the RC13 preview and companion 0.2.1.7 candidate, with maintained source and downloadable references; stable app 1.2.0 and published companion 0.2.0 remain distinct. | Platform/device acceptance and the listed feature limits still apply. Historical RC notes are archived separately. |
+| Release and reference basis | Included | This grid describes Sightline 2.0.0 and Stream Deck companion 0.2.0, with separate requirements for candidate companion functions. | Platform/device acceptance and the listed feature limits still apply. Historical RC notes are archived separately. |
 | Reviewer comparison scope | Included | Compare prompting, control, scripting, production handover, privacy and setup effort separately. | No competitor feature, price, performance ranking or endorsement is asserted here. |
 
 ## Maintaining this grid

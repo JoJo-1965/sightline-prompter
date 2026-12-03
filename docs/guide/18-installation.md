@@ -1,9 +1,9 @@
 # Download and install Sightline
 
-**Sightline 1.2.0 — Windows installers are unsigned. Mac apps are ad-hoc signed
+**Sightline 2.0.0 — Windows installers are unsigned. Mac apps are ad-hoc signed
 and are not Apple-notarised.** Your browser or operating system may ask for
 an extra confirmation. The steps below apply to a download you have chosen
-from the [official Sightline release](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v1.2.0).
+from the [official Sightline release](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.0).
 
 The pictures are **illustrations**, not screenshots from your computer.
 Wording and available actions can vary with browser/OS version and device policy.
@@ -12,9 +12,9 @@ Wording and available actions can vary with browser/OS version and device policy
 
 | Computer | Release asset |
 | --- | --- |
-| Windows 10/11, x64 | `Sightline-Prompter-Setup-1.2.0.exe` |
-| Mac with Apple silicon | `Sightline-Prompter-1.2.0-arm64.dmg` |
-| Mac with Intel processor | `Sightline-Prompter-1.2.0-x64.dmg` |
+| Windows 10/11, x64 | `Sightline-Prompter-Setup-2.0.0.exe` |
+| Mac with Apple silicon | `Sightline-Prompter-2.0.0-arm64.dmg` |
+| Mac with Intel processor | [Sightline 1.2.0](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v1.2.0) has an Intel installer |
 | Linux | The `.AppImage` or `.deb` for your system |
 
 On a Mac, **Apple menu > About This Mac** shows Chip for Apple silicon or
@@ -81,17 +81,17 @@ against the published release; it is not a security review of the app.
 On Windows PowerShell:
 
 ```powershell
-Get-FileHash "$env:USERPROFILE\Downloads\Sightline-Prompter-Setup-1.2.0.exe" -Algorithm SHA256
+Get-FileHash "$env:USERPROFILE\Downloads\Sightline-Prompter-Setup-2.0.0.exe" -Algorithm SHA256
 ```
 
 On a Mac:
 
 ```sh
-shasum -a 256 ~/Downloads/Sightline-Prompter-1.2.0-arm64.dmg
+shasum -a 256 ~/Downloads/Sightline-Prompter-2.0.0-arm64.dmg
 ```
 
-Use the Intel filename instead if that is your download. You do not need to
-send a password or API key to install Sightline. If asking for help, include
+Use the filename that matches your download. You can install Sightline
+without a password or API key. If asking for help, include
 the filename, app/OS/browser versions and the message, without private credentials.
 
 [Continue with Getting started](01-getting-started.md)

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "basis": "Sightline 1.3.0 RC18 preview, documentation revision 34, 21 November 2026",
-  "date": "21 November 2026",
-  "sourceBuild": "2d8068f",
-  "buildVersion": "1.3.0-rc.18",
-  "publicationStatus": "preview",
-  "appRelease": "1.2.0",
-  "pluginRelease": "0.2.1.7",
-  "sourceUrl": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/FEATURE-GRID.md",
-  "sourceSha256": "6a0da75862729b139df4f2b9bb2716087735e781088cb6fea97707740760a02a",
+  "basis": "Sightline 2.0.0, documentation revision 35, 3 December 2026",
+  "date": "3 December 2026",
+  "sourceBuild": "92f9c90",
+  "buildVersion": "2.0.0",
+  "publicationStatus": "released",
+  "appRelease": "2.0.0",
+  "pluginRelease": "0.2.0",
+  "sourceUrl": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/FEATURE-GRID.md",
+  "sourceSha256": "10b52fb78de4184269c759df170ca73a46def4aa2ca80ad4ee9706dfef02f0b7",
   "support": [
     "Included",
     "Optional",
@@ -23,11 +23,11 @@
       "references": [
         {
           "name": "Getting started",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/01-getting-started.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/01-getting-started.md"
         },
         {
           "name": "Policies",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/POLICIES.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/POLICIES.md"
         }
       ],
       "rows": [
@@ -52,8 +52,8 @@
         {
           "name": "Desktop platforms",
           "support": "Included",
-          "options": "Windows, macOS Apple silicon and Intel, and Linux distribution targets.",
-          "limits": "Physical hardware validation varies by platform; macOS hardware and VoiceOver checks remain outstanding."
+          "options": "Windows x64, macOS Apple silicon and Linux installers.",
+          "limits": "The 1.2.0 release has an Intel Mac installer. Hardware validation varies by platform."
         },
         {
           "name": "Local desktop operation",
@@ -99,11 +99,11 @@
       "references": [
         {
           "name": "Scrolling and voice",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/03-scrolling-and-voice.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/03-scrolling-and-voice.md"
         },
         {
           "name": "Recording a take",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/05-recording-a-take.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/05-recording-a-take.md"
         }
       ],
       "rows": [
@@ -205,7 +205,7 @@
       "references": [
         {
           "name": "Speech engines and command phrases",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/03-scrolling-and-voice.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/03-scrolling-and-voice.md"
         }
       ],
       "rows": [
@@ -307,7 +307,7 @@
       "references": [
         {
           "name": "Writing scripts",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/02-scripts.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/02-scripts.md"
         }
       ],
       "rows": [
@@ -362,7 +362,7 @@
         {
           "name": "Quick paragraph edit",
           "support": "Included",
-          "options": "RC11 preview: double-click a spoken paragraph while paused. Enter inserts a visible break; Ctrl+Enter saves; Escape cancels. Source formatting and reading position are retained.",
+          "options": "double-click a spoken paragraph while paused. Enter inserts a visible break; Ctrl+Enter saves; Escape cancels. Source formatting and reading position are retained.",
           "limits": "Saved Markdown/text only; samples need Save a copy. External conflicts block Save and preserve the draft. Use the full editor for other blocks or larger changes."
         },
         {
@@ -409,11 +409,11 @@
       "references": [
         {
           "name": "Script directives",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/SCRIPT-DIRECTIVES.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/SCRIPT-DIRECTIVES.md"
         },
         {
           "name": "AI script brief",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/AI-SCRIPT-BRIEF.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/AI-SCRIPT-BRIEF.md"
         }
       ],
       "rows": [
@@ -438,7 +438,7 @@
         {
           "name": "Pointing and graphic intent",
           "support": "Included",
-          "options": "RC3 preview: `[point left: graphic-label]`, right/up/down, diagonals and centre. Uses existing inline appearance controls; optional labels remain silent even in quotes.",
+          "options": "`[point left: graphic-label]`, right/up/down, diagonals and centre. Uses existing inline appearance controls; optional labels remain silent even in quotes.",
           "limits": "Directions mean the presenter's own sides. Section-body cues are captured with the script and take; the editor verifies gesture and recorded orientation. No automatic asset insertion or gesture detection."
         },
         {
@@ -533,11 +533,11 @@
       "references": [
         {
           "name": "Layout and display",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/04-layout-and-display.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/04-layout-and-display.md"
         },
         {
           "name": "Settings",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/07-settings.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/07-settings.md"
         }
       ],
       "rows": [
@@ -645,11 +645,11 @@
       "references": [
         {
           "name": "Layout and display",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/04-layout-and-display.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/04-layout-and-display.md"
         },
         {
           "name": "Remotes and screens",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/06-remotes-and-screens.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/06-remotes-and-screens.md"
         }
       ],
       "rows": [
@@ -751,15 +751,15 @@
       "references": [
         {
           "name": "Prepare to record",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/16-prepare-to-record.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/16-prepare-to-record.md"
         },
         {
           "name": "Head guide and controls",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/06-remotes-and-screens.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/06-remotes-and-screens.md"
         },
         {
           "name": "Production handover",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/12-production-handover.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/12-production-handover.md"
         }
       ],
       "rows": [
@@ -903,11 +903,11 @@
       "references": [
         {
           "name": "Remotes and screens",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/06-remotes-and-screens.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/06-remotes-and-screens.md"
         },
         {
           "name": "Shortcuts",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/08-shortcuts-and-troubleshooting.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/08-shortcuts-and-troubleshooting.md"
         }
       ],
       "rows": [
@@ -955,7 +955,7 @@
       "references": [
         {
           "name": "Pad and phone setup",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/06-remotes-and-screens.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/06-remotes-and-screens.md"
         }
       ],
       "rows": [
@@ -1057,56 +1057,56 @@
       "references": [
         {
           "name": "Stream Deck installation, permissions and profiles",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/06-remotes-and-screens.md#stream-deck"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/06-remotes-and-screens.md#stream-deck"
         }
       ],
       "rows": [
         {
           "name": "Companion plugin",
           "support": "Dependent",
-          "options": "RC2 preview companion 0.2.1.1, paired with the app's supported control contract; stable companion remains 0.2.0.",
+          "options": "Published companion 0.2.0 pairs with the app. Preview profiles and newer plugin functions require the separate 0.2.1.7 candidate.",
           "limits": "Requires Elgato Stream Deck software; the companion is an optional installation."
         },
         {
           "name": "Grouped controller functions",
           "support": "Optional",
-          "options": "RC2 preview: related new assignments use a Function selector and function-specific key artwork; all 34 published key/dial UUIDs remain registered. Companion 0.2.1.7 extends Display with Clean view/On top and adds 25 separate Call Overlay RC14 imports.",
+          "options": "related new assignments use a Function selector and function-specific key artwork; all 34 published key/dial UUIDs remain registered. Companion 0.2.1.7 extends Display with Clean view/On top and adds 25 separate Call Overlay RC14 imports.",
           "limits": "No compulsory conversion or automatic profile switch; legacy settings, states and custom images retain their rules."
         },
         {
           "name": "Controller preparation workflow",
           "support": "Optional",
-          "options": "RC2 preview: Prepare, combined room/voice check, test start/stop/play, detected draft lock, recording-reference restore/save and return after a break.",
+          "options": "Prepare, combined room/voice check, test start/stop/play, detected draft lock, recording-reference restore/save and return after a break.",
           "limits": "Explicit input enablement and existing framing/audio/test acceptance still apply; no automatic pass. Available from Stream Deck and shared pad/phone/mapped inputs."
         },
         {
           "name": "Explicit controller reading modes",
           "support": "Optional",
-          "options": "RC2 preview: Notes, Voice or Scroll; cycle skips disabled voice interfaces. Again reuses the current-section retake operation.",
+          "options": "Notes, Voice or Scroll; cycle skips disabled voice interfaces. Again reuses the current-section retake operation.",
           "limits": "Pause before changing mode. Authored Notes supplies the initial choice; explicit mode controls can override it for the open script. Existing action IDs are retained; the legacy two-mode action uses the shared Voice/Scroll selector."
         },
         {
           "name": "Configurable Adjustment dial",
           "support": "Optional",
-          "options": "RC2 preview: pace, text size, manual scroll, sections or backing, with visible press/tap behaviour.",
+          "options": "pace, text size, manual scroll, sections or backing, with visible press/tap behaviour.",
           "limits": "Existing six dial UUIDs retain behaviour. New Sections turns move once per event; pace/size repeat up to five steps. Requires a dial-capable device."
         },
         {
           "name": "Workflow status and review keys",
           "support": "Optional",
-          "options": "RC2 preview: recorder/framing/preparation display, optional press, open current logged review and export a reviewed edit pack.",
+          "options": "recorder/framing/preparation display, optional press, open current logged review and export a reviewed edit pack.",
           "limits": "New displays default to no press. Export requires matching analysis and destination selection; no automatic transcription/model download."
         },
         {
           "name": "Virtual RC profiles",
           "support": "Optional",
-          "options": "RC2 preview: separate on-screen Virtual 8 × 5 and Plus layouts; existing standard/OBS profiles remain available.",
+          "options": "separate on-screen Virtual 8 × 5 and Plus layouts; existing standard/OBS profiles remain available.",
           "limits": "Import explicitly. Virtual device type 11 is separate from MCP Deck type 14."
         },
         {
           "name": "Explicit recorder utilities",
           "support": "Dependent",
-          "options": "RC2 preview: separate OBS pause and resume functions with confirmed-state feedback.",
+          "options": "separate OBS pause and resume functions with confirmed-state feedback.",
           "limits": "OBS enabled, connected and recording controls permitted; ordinary prompting pause retains its configured behaviour."
         },
         {
@@ -1195,11 +1195,11 @@
       "references": [
         {
           "name": "Recording with OBS",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/11-obs.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/11-obs.md"
         },
         {
           "name": "OBS setup assistant",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/15-obs-setup.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/15-obs-setup.md"
         }
       ],
       "rows": [
@@ -1343,11 +1343,11 @@
       "references": [
         {
           "name": "Sound check and scratch audio",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/05-recording-a-take.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/05-recording-a-take.md"
         },
         {
           "name": "Production handover",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/12-production-handover.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/12-production-handover.md"
         }
       ],
       "rows": [
@@ -1414,13 +1414,13 @@
         {
           "name": "Measured file offsets",
           "support": "Optional",
-          "options": "RC1 preview: compare three audio windows for each master/clean-camera file; record method, scores, drift, source hashes and a session offset.",
+          "options": "compare three audio windows for each master/clean-camera file; record method, scores, drift, source hashes and a session offset.",
           "limits": "Optional local Python runtime. Ambiguous matches remain uncertain; audio alignment does not establish picture sync."
         },
         {
           "name": "Recorder-start sync reminder",
           "support": "Optional",
-          "options": "RC1 preview: remind after confirmed recording when a recorded slate route is unavailable.",
+          "options": "remind after confirmed recording when a recorded slate route is unavailable.",
           "limits": "No automatic clap verification or picture-sync pass. Prompter and recorder state remain separate."
         }
       ]
@@ -1431,11 +1431,11 @@
       "references": [
         {
           "name": "Take log and edit pack",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/05-recording-a-take.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/05-recording-a-take.md"
         },
         {
           "name": "Production handover",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/12-production-handover.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/12-production-handover.md"
         }
       ],
       "rows": [
@@ -1508,7 +1508,7 @@
         {
           "name": "Production cue files",
           "support": "Included",
-          "options": "RC3 preview: `production-cues.json`, CSV and human instructions retain authored cues plus per-take occurrences and keeper selection, with nearby spoken anchors.",
+          "options": "`production-cues.json`, CSV and human instructions retain authored cues plus per-take occurrences and keeper selection, with nearby spoken anchors.",
           "limits": "Only exported for captured structured cues. Reviewed transcript anchors take priority; live estimates require review, unavailable time is null. Timing does not prove a gesture."
         },
         {
@@ -1550,13 +1550,13 @@
         {
           "name": "Local post-record transcript",
           "support": "Optional",
-          "options": "RC1 preview: explicitly transcribe the selected reference audio with local faster-whisper small.en; progress, cancellation and recording guard.",
+          "options": "explicitly transcribe the selected reference audio with local faster-whisper small.en; progress, cancellation and recording guard.",
           "limits": "Separate Python environment and cached English model; about 500 MB model download. No automatic post-stop job or cloud upload."
         },
         {
           "name": "Timed transcript import",
           "support": "Optional",
-          "options": "RC1 preview: import word/start/end or w/s/e JSON; choose session clock or provide a file offset.",
+          "options": "import word/start/end or w/s/e JSON; choose session clock or provide a file offset.",
           "limits": "Ordered finite word times required. No Python needed; an imported transcript still needs review."
         },
         {
@@ -1568,7 +1568,7 @@
         {
           "name": "Command cut ranges",
           "support": "Optional",
-          "options": "RC1 preview: post-record start/end ranges for recognised or missed attempts, with available live callback outcomes.",
+          "options": "post-record start/end ranges for recognised or missed attempts, with available live callback outcomes.",
           "limits": "Review before cutting quoted commands. Legacy execution may be unknown; live callback times remain estimates and raw speech tracing stays opt-in."
         }
       ]
@@ -1579,11 +1579,11 @@
       "references": [
         {
           "name": "Script health",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/02-scripts.md#script-health-before-you-read"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/02-scripts.md#script-health-before-you-read"
         },
         {
           "name": "Rehearsal coaching",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/05-recording-a-take.md#rehearsal-coaching"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/05-recording-a-take.md#rehearsal-coaching"
         }
       ],
       "rows": [
@@ -1649,11 +1649,11 @@
       "references": [
         {
           "name": "Working with AI and the local API",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/09-working-with-ai.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/09-working-with-ai.md"
         },
         {
           "name": "Setting up your AI",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/10-setting-up-your-ai.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/10-setting-up-your-ai.md"
         }
       ],
       "rows": [
@@ -1743,15 +1743,15 @@
       "references": [
         {
           "name": "Settings",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/07-settings.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/07-settings.md"
         },
         {
           "name": "Screenshot gallery",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/settings-gallery.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/settings-gallery.md"
         },
         {
           "name": "User guide",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/README.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/README.md"
         }
       ],
       "rows": [
@@ -1872,7 +1872,7 @@
         {
           "name": "Guided coach marks",
           "support": "Optional",
-          "options": "RC1 preview: first-use offer; rerun from Getting started or Help; Next/Back, Skip, Escape and Finish; skip disabled integrations.",
+          "options": "first-use offer; rerun from Getting started or Help; Next/Back, Skip, Escape and Finish; skip disabled integrations.",
           "limits": "Navigation only: no Apply, device activation or model download. Pause prompting and finish recording before the tour."
         }
       ]
@@ -1883,11 +1883,11 @@
       "references": [
         {
           "name": "Privacy and accessibility policies",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/POLICIES.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/POLICIES.md"
         },
         {
           "name": "Acceptance walkthrough",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/guide/14-acceptance-test.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/14-acceptance-test.md"
         }
       ],
       "rows": [
@@ -1942,7 +1942,7 @@
         {
           "name": "Release and reference basis",
           "support": "Included",
-          "options": "This grid describes the RC13 preview and companion 0.2.1.7 candidate, with maintained source and downloadable references; stable app 1.2.0 and published companion 0.2.0 remain distinct.",
+          "options": "This grid describes Sightline 2.0.0 and Stream Deck companion 0.2.0, with separate requirements for candidate companion functions.",
           "limits": "Platform/device acceptance and the listed feature limits still apply. Historical RC notes are archived separately."
         },
         {

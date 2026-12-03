@@ -1,8 +1,8 @@
 # Sightline 1.3.0 release notes
 
-**Current candidate: RC18 · 21 November 2026 · documentation revision 34.**
-This is the cumulative 1.3.0 history. The public stable app remains 1.2.0;
-Stream Deck companion 0.2.0 is published, with 0.2.1.7 a separate candidate.
+**Historical candidate record.** RC18 was signed off on 3 December 2026
+as the basis for [Sightline 2.0.0](RELEASE-2.0.0.md). Stream Deck companion
+0.2.0 is published, with 0.2.1.7 a separate candidate.
 The RC sections below record when each change arrived. Later corrections
 supersede earlier behaviour; they do not change frozen older packages.
 

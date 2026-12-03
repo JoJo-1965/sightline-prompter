@@ -1,8 +1,8 @@
 # Sightline Prompter roadmap
 
-Updated 21 November 2026. **Current candidate: 1.3.0 RC18 + Stream Deck 0.2.1.7.**
-Released baseline: **Sightline 1.2.0 + Stream Deck 0.2.0**. The plugin is on
-Elgato Marketplace; the public 2.0 naming decision remains separate.
+Updated 3 December 2026. **Sightline 2.0.0 is in release preparation.**
+The last published build is **1.2.0**. Stream Deck companion **0.2.0** is on
+Elgato Marketplace. The 0.2.1.7 companion remains a separate candidate.
 
 **Next milestone in planning: v2.1 RC1.** Start with recorded Voice regressions,
 a complete local recording setup and opt-in review after Finish. See the
@@ -100,8 +100,9 @@ feature backlog; see [mapping and migration](docs/CONTROLLER-COMPATIBILITY.md).
 - [ ] After a build with the new link ships, check its tagged visits in JL site
   analytics. The 1.2.0 notice opens GitHub directly, so use GitHub's per-release
   download totals for the upcoming launch.
-- [ ] Choose the public version and obtain publication sign-off. Marketplace
-  submission of the newer companion is a separate release step.
+- [x] Choose the public version. Signed-off RC18 becomes Sightline 2.0.0.
+- [ ] Verify final packages and obtain approval to publish the app.
+  Marketplace submission of the newer companion is a separate step.
 - [ ] Configure GA4 for Joanne's Ko-fi page as a release analytics follow-up.
   Check whether a web stream is already connected, then connect a Ko-fi web
   stream if needed. Open **Support on Ko-fi** from RC18 and verify that Traffic

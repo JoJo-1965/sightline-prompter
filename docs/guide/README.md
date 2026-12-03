@@ -1,18 +1,6 @@
 # Sightline Prompter user guide
 
-[1.3.0 candidate release notes — RC1 to RC11](../RELEASE-1.3.0.md)
-
-**Sightline 1.3.0 RC6 preview · companion candidate 0.2.1.6 · documentation revision 22**
-
-Stable download remains Sightline 1.2.0. New preview workflows are described in
-[RC6 notes](../RELEASE-1.3.0-rc.6.md); they are not in the stable installer.
-
-New: [Controller functions and migration](21-controller-functions.md).
-RC4 adds [HUD directions and pointing targets](22-hud-cues.md), with a gold cue
-pill during delivery and the familiar inline directions when reviewing.
-
-RC3 adds [pointing and graphic cues](02-scripts.md#pointing-cues-in-rc3), with
-presenter-relative intent carried into the production handoff.
+**Sightline 2.0.0 · Stream Deck companion 0.2.0 · documentation revision 35**
 
 This is the canonical web/wiki documentation and the source of the guide bundled
 with the installer. A separate GitHub wiki is intentionally disabled to avoid
@@ -24,8 +12,8 @@ camera picture behind it. Choose steady scrolling, voice following or Notes /
 page mode. Voice commands, controllers and your preferred AI are optional.
 Keep your normal production recorder; Sightline adds prompting and take context.
 
-[Download 1.2.0](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v1.2.0)
-· [Grouped release notes](../RELEASE-1.2.0.md)
+[Download Sightline 2.0.0](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.0)
+· [2.0.0 release notes](../RELEASE-2.0.0.md)
 · [Feature grid](../FEATURE-GRID.md)
 · [Roadmap](../../ROADMAP.md)
 

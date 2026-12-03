@@ -1,27 +1,5 @@
 # Sightline Prompter
 
-> **Development preview: 1.3.0 RC18, documentation revision 34.**
-> The public download below is stable 1.2.0. This candidate adds optional
-> [post-record audio review](docs/guide/19-post-record-review.md) and a
-> [rerunnable guided tour](docs/guide/20-guided-tour.md). Read the
-> [Complete 1.3.0 notes and limits](docs/RELEASE-1.3.0.md) before testing. This candidate
-> adds [grouped controller functions](docs/guide/21-controller-functions.md),
-> explicit reading modes, preparation/review controls and an Adjustment dial.
-> RC3 adds silent `[point left: graphic-label]` cues with presenter-relative
-> directions and structured, take-linked production intent in the edit pack.
-> RC4 adds [floating HUD cues](docs/guide/22-hud-cues.md), corrected Next/section
-> positioning, product-name wake protection, naturally wrapped production notes
-> and consolidated About controls. [RC4 notes](docs/RELEASE-1.3.0-rc.4.md).
-> RC5 adds an optional spoken section-heading lead-in in Voice mode, preserving
-> the heading/body distinction for editorial trimming and the existing default.
-> RC6 fixes review scrolling to the opening comments and makes script pauses
-> Scroll-only, including when recording is linked.
-> RC7 fixes guided OBS setup when its optional replay buffer is unavailable.
-> RC8 separates recording and practice voice commands, shows acknowledgements
-> over Settings and explains the OBS setup stages.
-> RC18 adds version-specific attribution to update links and a Ko-fi link in
-> Help and About.
-
 ![Sightline Prompter: your words, your pace](docs/images/hero.png)
 
 **The teleprompter that works with your AI.** Free, open source and see-through,
@@ -29,9 +7,9 @@ with voice following, steady scrolling and Notes / page mode. Keep your words
 near the lens while seeing the call, slides or camera picture behind them.
 For speakers, content creators, trainers and learning teams.
 
-**Sightline 1.2.0 · Stream Deck companion 0.2.0 · 4 November 2026**
+**Sightline 2.0.0 · Stream Deck companion 0.2.0**
 
-[Download Sightline](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v1.2.0)
+[Download Sightline](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.0)
 · [User guide](docs/guide/README.md)
 · [Getting started](docs/guide/01-getting-started.md)
 · [Full feature grid](docs/FEATURE-GRID.md)
@@ -146,7 +124,7 @@ Deepgram sends audio to that service. Your chosen AI has its own terms.
 Credentials stay out of reading-theme exports. Read the
 [privacy, terms, accessibility and support policies](docs/POLICIES.md).
 
-Windows, Apple-silicon Mac, Intel Mac and Linux installers are provided. Mac
+Windows, Apple silicon and Linux installers are provided. Mac
 bundles use free ad-hoc signing and are **not Apple-notarised**. Security
 warnings can remain; follow the installation guide for the downloaded build.
 Verify capture exclusion, device compatibility and actual picture/sound sync
@@ -157,6 +135,11 @@ on your own setup. OBS-scene calibration is a sampled preview, not the encoder o
 · [Roadmap](ROADMAP.md)
 
 ## Change log
+
+### 2.0.0
+
+Sightline 2.0 improves prompting, recording preparation and review,
+production cues and local controls. [Read the release notes](docs/RELEASE-2.0.0.md).
 
 ### RC18 Riverside overlay fix — 3 December 2026
 

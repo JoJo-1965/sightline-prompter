@@ -12,7 +12,7 @@ It works without optional devices or services. Use Space at each planned stop,
 try its suggested action, and continue. Reopen it from Files > Sample scripts.
 The [demo guide](../DEMO-SCRIPTS.md) explains the focused recording/Notes samples.
 
-In Sightline 1.2.0, **Settings > Getting started > First setup** is the first
+**Settings > Getting started > First setup** is the first
 navigation entry. It shows the current script, reading mode, text appearance
 and optional tools, with instructions and links to their settings. The guide
 scrolls in the centre pane while navigation, the sample and footer stay fixed.
