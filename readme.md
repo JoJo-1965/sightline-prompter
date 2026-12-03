@@ -1,6 +1,6 @@
 # Sightline Prompter
 
-> **Development preview: 1.3.0 RC17, documentation revision 33.**
+> **Development preview: 1.3.0 RC18, documentation revision 34.**
 > The public download below is stable 1.2.0. This candidate adds optional
 > [post-record audio review](docs/guide/19-post-record-review.md) and a
 > [rerunnable guided tour](docs/guide/20-guided-tour.md). Read the
@@ -19,6 +19,8 @@
 > RC7 fixes guided OBS setup when its optional replay buffer is unavailable.
 > RC8 separates recording and practice voice commands, shows acknowledgements
 > over Settings and explains the OBS setup stages.
+> RC18 adds version-specific attribution to update links and a Ko-fi link in
+> Help and About.
 
 ![Sightline Prompter: your words, your pace](docs/images/hero.png)
 
@@ -155,6 +157,12 @@ on your own setup. OBS-scene calibration is a sampled preview, not the encoder o
 · [Roadmap](ROADMAP.md)
 
 ## Change log
+
+### RC18 Riverside overlay fix — 3 December 2026
+
+Riverside camera previews stayed visible on Joanne's Windows setup with
+Sightline maximised or fullscreen. The release candidate keeps the
+edge-to-edge fix, which applies 99.6% native window opacity in both modes.
 
 ### 1.3.0 RC17 — Page mode sightline and live Next cues
 

@@ -287,6 +287,12 @@ available through the settings API. Capture protection still depends on the
 recording route: check a short recorded file.
 
 **About** holds version/update information, credits and support.
+**Check for updates** asks GitHub for the latest version. When a newer version
+is available, **What's new and download** opens the Sightline website. The same
+link appears in the startup notice. It carries a campaign tag for the offered
+version, which the website records only if you allow analytics there.
+**Support on Ko-fi** opens Joanne's Ko-fi page in the browser with a Sightline
+referral tag. The same option is in the Help menu.
 **F1 / ?** and voice help use grouped topics and omit disabled feature keys.
 See the [screenshot gallery](settings-gallery.md) and
 [privacy, terms and support](../POLICIES.md).

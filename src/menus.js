@@ -1,6 +1,6 @@
 import { Menu, shell } from "electron";
 import path from "node:path";
-import { SUPPORT_URL } from "./client/links.js";
+import { KOFI_SUPPORT_URL, SUPPORT_URL } from "./client/links.js";
 
 // Native menus retain keyboard/platform access; detailed preferences live in Settings.
 export function buildMenus( browserWindow, {
@@ -86,6 +86,7 @@ export function buildMenus( browserWindow, {
 			{ label: "Download and installation help", click: () => openGuide?.( "18-installation.md" ) },
 			{ label: "Copy the AI script prompt", click: () => copyAiPrompt?.() }, separator,
 			{ label: "Support Sightline (Joanne's tip jar)…", click: () => shell.openExternal( SUPPORT_URL ) },
+			{ label: "Support on Ko-fi…", click: () => shell.openExternal( KOFI_SUPPORT_URL ) },
 			{ label: "Diagnostics", submenu: [ { role: "reload" }, { role: "toggleDevTools" } ] },
 			item( "About Sightline Prompter", "menuAbout" )
 		] }

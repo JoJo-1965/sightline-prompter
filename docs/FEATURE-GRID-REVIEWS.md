@@ -1,5 +1,21 @@
 # Feature-matrix review record
 
+## 3 December 2026 — RC18 Riverside overlay fix
+
+Packaged Windows checks verified bounds, opacity, monitor selection and window
+restore. Joanne confirmed that Riverside camera previews stayed visible with
+no bright border in maximise and fullscreen. Accepted for release as a fix
+to existing display modes. The feature grid keeps its RC18 scope.
+
+## 3 December 2026 — Local RC18 Riverside inset experiment
+
+Reviewed maximise, fullscreen, monitor selection and display-change geometry.
+The Windows-only preview adds a two-logical-pixel inset; no new controls,
+directives, controller actions, permissions or supported capabilities. The
+RC18 feature rows and version metadata remain unchanged. Joanne verified
+camera visibility in both modes and reported a bright border. The accepted
+edge-to-edge fix supersedes this preview, which remains available as a fallback.
+
 ## 15 November 2026 — RC16 toolbar/session-row correction
 
 Reviewed Toolbar hiding and Current-section status: top docking while hidden,

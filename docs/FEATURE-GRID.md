@@ -1,12 +1,14 @@
 # Sightline Prompter feature grid
 
-**Review basis: Sightline 1.3.0 RC17 preview, documentation revision 33, 18 November 2026.**
-**Build version:** `1.3.0-rc.17` · **Publication status:** Preview
+**Review basis: Sightline 1.3.0 RC18 preview, documentation revision 34, 21 November 2026.**
+**Build version:** `1.3.0-rc.18` · **Publication status:** Preview
 
 **Maintained source:** [Feature grid](https://github.com/JoJo-1965/sightline-prompter/blob/codex/pointing-production-cues/docs/FEATURE-GRID.md)
 
-This grid describes the preview built from `2d8068f`, including the RC17 Page mode corrections, with companion Stream Deck plugin **0.2.1.7** candidate. It includes stable 1.2.0 features plus the explicitly labelled RC additions. The build manifest also records the packaging/documentation
-snapshot. The public app release remains **1.2.0**; this document
+This grid describes the RC18 preview, including tagged update and Ko-fi links
+and the RC17 Page mode corrections built from `2d8068f`, with companion Stream
+Deck plugin **0.2.1.7** candidate. The build manifest records the RC18 packaging details.
+The public app release remains **1.2.0**; this document
 does not certify an individual recording setup.
 
 **RC6 corrections:** bare and timed `{pause}` directives apply only to Scroll;
@@ -77,7 +79,7 @@ Reference: [Getting started](guide/01-getting-started.md) and [Policies](POLICIE
 | Windows process identity | Included | Short Sightline Prompter name in packaged Windows metadata. | Existing installed releases need an updated build to change their process description. |
 | Optional components | Optional | Component checks and setup for the offline speech model, AI agent kit and external integrations. | Detecting a component does not validate its hardware, permissions or complete configuration. |
 | Missing dependency feedback | Included | Dependent controls explain missing components and offer the relevant setup route. | Available functions still depend on connection and permission state. |
-| Update and compatibility checks | Included | Version information and app/plugin compatibility feedback. | A detected version is not automatic installation or a passed acceptance test. |
+| Update and compatibility checks | Included | Version information, app/plugin compatibility feedback and a campaign-tagged link to the download page when a newer app version is detected. | Updates require a manual download. Website analytics depend on browser consent. |
 
 ## 02 · Prompting, pace and navigation
 

@@ -2,6 +2,12 @@
 
 This guide includes RC17 Page mode and RC16 toolbar layout corrections.
 
+## Prompting over Riverside on Windows
+
+Use Maximise or Fullscreen (F11) to fill the usable desktop or the whole
+monitor. Both modes kept Riverside's camera previews visible during testing
+on Windows. Use the Background slider to adjust the script backing.
+
 ## Page mode and the sightline
 
 Page mode positions the opening words at your configured sightline when the

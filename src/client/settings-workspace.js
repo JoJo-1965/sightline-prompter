@@ -469,7 +469,7 @@ export function createSettingsWorkspace( root, { getState, getGuideState = () =>
 		destination.append( node );
 	};
 	const support = section( "support", "Help and support" );
-	for ( const id of [ "settings-about-guide", "settings-about-support" ] ) move( id, support );
+	for ( const id of [ "settings-about-guide", "settings-about-support", "settings-about-kofi" ] ) move( id, support );
 	const credits = section( "credits", "Credits" );
 	credits.append( el( "p", {}, "Sightline Prompter is developed by Joanne Lockwood, SEE Change Happen Ltd, from David Neal’s Electron Teleprompter. Distributed under the MIT licence." ) );
 	move( "settings-about-full", credits );

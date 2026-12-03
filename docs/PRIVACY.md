@@ -132,6 +132,12 @@ advertising trackers. That does not mean every feature is offline:
 - Update checks contact GitHub with a version-bearing request. They are
   enabled by default and can be switched off; updates are not installed
   automatically.
+- Clicking **What's new and download** opens the Sightline page in your
+  browser. Its link identifies the offered release and whether it came from
+  the startup notice or Settings. The tag carries no install or user ID.
+  Website analytics use the site's own consent choices.
+- The in-app **Support on Ko-fi** link includes a campaign tag identifying
+  Sightline as the referral source. Ko-fi applies its own privacy choices.
 - Optional rehearsal filler/repetition counting defaults off. When enabled
   in Recording > Takes, it uses recognised words already supplied by your
   selected voice engine during active following, after command filtering and

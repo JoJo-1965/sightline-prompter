@@ -1,6 +1,6 @@
 # Sightline Prompter roadmap
 
-Updated 18 November 2026. **Current candidate: 1.3.0 RC17 + Stream Deck 0.2.1.7.**
+Updated 21 November 2026. **Current candidate: 1.3.0 RC18 + Stream Deck 0.2.1.7.**
 Released baseline: **Sightline 1.2.0 + Stream Deck 0.2.0**. The plugin is on
 Elgato Marketplace; the public 2.0 naming decision remains separate.
 
@@ -69,6 +69,11 @@ standing rules; release numbers do not determine priority.
 
 ## Release acceptance
 
+On 3 December 2026 Joanne signed off RC18 after using Sightline to record
+and chose **2.0.0** as the public version. The approved candidate includes
+the Windows edge-to-edge Riverside fix. The checks below retain their
+individual evidence and packaging remains part of release preparation.
+
 RC15's recording evidence/setup batch and RC14's controller/API/MCP work are implemented, including the
 optional Call overlay preset and companion 0.2.1.7. Existing profiles and action
 IDs remain compatible. This is acceptance of implemented work, not a new
@@ -85,10 +90,23 @@ feature backlog; see [mapping and migration](docs/CONTROLLER-COMPATIBILITY.md).
   window/toolbar behaviour; investigate any repeatable level change.
 - [ ] Check Stream Deck, pad/phone, API and MCP on the devices and clients used
   in practice; preserve existing buttons, profiles, settings and slots.
+- [x] Verify the edge-to-edge Windows overlay with Riverside. Camera previews
+  stayed visible and the bright border disappeared in maximise and fullscreen.
+  Keep the fix for release. See the [Riverside check](docs/uat/RC18-RIVERSIDE-EDGE-TO-EDGE.md).
 - [ ] Resolve release-blocking findings and finish documentation, screenshots,
   feature-grid, samples and JL publication review as one batch.
+- [x] Add campaign tags to **What's new and download** in RC18. Use the offered
+  release as the campaign and identify the startup and Settings links separately.
+- [ ] After a build with the new link ships, check its tagged visits in JL site
+  analytics. The 1.2.0 notice opens GitHub directly, so use GitHub's per-release
+  download totals for the upcoming launch.
 - [ ] Choose the public version and obtain publication sign-off. Marketplace
   submission of the newer companion is a separate release step.
+- [ ] Configure GA4 for Joanne's Ko-fi page as a release analytics follow-up.
+  Check whether a web stream is already connected, then connect a Ko-fi web
+  stream if needed. Open **Support on Ko-fi** from RC18 and verify that Traffic
+  acquisition shows source `sightline_app`, medium `in_app` and campaign
+  `sightline_support`. See the [Ko-fi setup guide](https://help.ko-fi.com/hc/en-us/articles/360007169993--Connect-your-Ko-fi-page-to-Google-Analytics).
 
 See [RC17 Page mode UAT](docs/uat/1.3.0-RC17.md), the
 [short recording retest](docs/uat/1.3.0-RC15.md#short-retest-after-the-existing-production-recording)

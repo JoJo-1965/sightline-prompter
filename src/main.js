@@ -101,7 +101,7 @@ async function latestRelease() {
 		} );
 		const latest = res.url.match( /\/tag\/v?([^/?#]+)/ )?.[1];
 		if ( !res.ok || !latest ) throw new Error( `GitHub said ${ res.status }` );
-		return { current, latest, newer: isNewer( latest, current ), url: res.url };
+		return { current, latest, newer: isNewer( latest, current ) };
 	} catch ( err ) {
 		return { current, error: err.message };
 	}
@@ -421,6 +421,16 @@ let settings = { ...defaultSettings };
 let normalBounds = null; // window bounds to restore when leaving eye-line mode
 let preMaxBounds = null; // normal window bounds while maximised or full screen
 let windowMode = "normal"; // "normal", "maximized" or "fullscreen" (done by hand: see setWindowRect)
+
+function setWindowMode( win, mode ) {
+	windowMode = mode;
+	if ( process.platform !== "win32" ) return;
+
+	// Chromium can treat a screen-sized overlay as covering browser video.
+	// Use one step below full native opacity to test its translucency handling.
+	const opacity = mode === "normal" ? 1 : 254 / 255;
+	if ( win.getOpacity() !== opacity ) win.setOpacity( opacity );
+}
 let slots = Array( SLOT_COUNT ).fill( null );
 let activeSlot = 0;
 let cuePhrases = [];
@@ -519,7 +529,7 @@ function applyWindowSettings( win, wasEyeLine ) {
 		if ( !wasEyeLine ) {
 			normalBounds = preMaxBounds ?? win.getBounds();
 			preMaxBounds = null;
-			windowMode = "normal";
+			setWindowMode( win, "normal" );
 		}
 		win.setBounds( eyeLineBounds( win ) );
 	} else if ( wasEyeLine && normalBounds ) {
@@ -781,13 +791,13 @@ const createWindow = ( state ) => {
 			const target = action === "maximize" ? "maximized" : "fullscreen";
 			if ( windowMode === target ) {
 				// Toggle back to the normal window.
-				windowMode = "normal";
 				setWindowRect( fitInside( preMaxBounds, screen.getDisplayMatching( preMaxBounds ).workArea ) );
+				setWindowMode( win, "normal" );
 				preMaxBounds = null;
 			} else {
 				if ( settings.eyeLine ) await updateSettings( { eyeLine: false } );
 				if ( windowMode === "normal" ) preMaxBounds = win.getBounds();
-				windowMode = target;
+				setWindowMode( win, target );
 				const display = screen.getDisplayMatching( preMaxBounds );
 				setWindowRect( target === "maximized" ? display.workArea : display.bounds );
 			}
@@ -818,7 +828,7 @@ const createWindow = ( state ) => {
 			width,
 			height
 		};
-		windowMode = "fullscreen";
+		setWindowMode( win, "fullscreen" );
 		setWindowRect( display.bounds );
 		win.setAlwaysOnTop( true, "screen-saver" );
 		sendWindowState();
@@ -853,7 +863,7 @@ const createWindow = ( state ) => {
 		if ( previousDisplayId == null || display.id === previousDisplayId ) return keepInView( false );
 		settlingDisplay = true;
 		try {
-			windowMode = "normal";
+			setWindowMode( win, "normal" );
 			preMaxBounds = null;
 			if ( settings.eyeLine || settings.prompterDisplay != null ) await updateSettings( { eyeLine: false, prompterDisplay: null } );
 			if ( win.isFullScreen() ) win.setFullScreen( false );

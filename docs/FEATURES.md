@@ -1,5 +1,8 @@
 # Sightline Prompter features
 
+**RC18:** Update notices open the Sightline download page with a campaign tag
+for the offered release. Help and About offer Ko-fi with a Sightline referral tag.
+
 **RC17:** Page mode positions the opening words at the sightline when the
 page fits. Silent Next previews remain inline during delivery.
 

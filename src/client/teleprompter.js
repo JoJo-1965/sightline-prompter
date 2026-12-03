@@ -56,7 +56,7 @@ import { COMMANDS, wakeLabel } from "./voice-commands.js";
 import { heardForms, normalizeWord } from "./word-fixes.js";
 import { createScratchRecorder } from "./scratch-audio.js";
 import { createLevelMeter, soundCheckVerdict } from "./level-meter.js";
-import { SUPPORT_URL } from "./links.js";
+import { KOFI_SUPPORT_URL, SUPPORT_URL, sightlineUpdateUrl } from "./links.js";
 import { recordSupportLaunch, recordSupportShown } from "./support-reminder.js";
 import { createObsUi } from "./obs-ui.js";
 import { createRecordingLink } from "./recording-link.js";
@@ -5056,7 +5056,7 @@ uiElement( "settings-about-updates" )?.addEventListener( "click", () => {
 
 function updateLink( info, text ) {
 	const link = document.createElement( "a" );
-	link.href = info.url;
+	link.href = sightlineUpdateUrl( info.latest, info.quiet );
 	link.target = "_blank";
 	link.textContent = text;
 	return link;
@@ -5590,6 +5590,7 @@ uiElement( "settings-about-guide" )?.addEventListener( "click", () => {
 	window.electron.openGuide();
 } );
 uiElement( "settings-about-support" )?.addEventListener( "click", () => window.open( SUPPORT_URL ) );
+uiElement( "settings-about-kofi" )?.addEventListener( "click", () => window.open( KOFI_SUPPORT_URL ) );
 onClick( "settings-restore-defaults", async () => {
 	const button = field( "settings-restore-defaults" );
 	const status = field( "settings-restore-defaults-status" );

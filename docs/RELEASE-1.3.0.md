@@ -1,10 +1,28 @@
 # Sightline 1.3.0 release notes
 
-**Current candidate: RC17 · 18 November 2026 · documentation revision 33.**
+**Current candidate: RC18 · 21 November 2026 · documentation revision 34.**
 This is the cumulative 1.3.0 history. The public stable app remains 1.2.0;
 Stream Deck companion 0.2.0 is published, with 0.2.1.7 a separate candidate.
 The RC sections below record when each change arrived. Later corrections
 supersede earlier behaviour; they do not change frozen older packages.
+
+<a id="rc18"></a>
+
+## RC18 — Update and Ko-fi links
+
+21 November 2026 · documentation revision 34. Includes RC17.
+
+- **What's new and download** opens the Sightline website with a campaign tag
+  for the offered release. The tag distinguishes the startup notice from the
+  check in Settings. The site uses its existing analytics consent.
+- **Support on Ko-fi** in Help and About opens Joanne's Ko-fi page with an
+  in-app referral tag. The Stripe tip jar is also available.
+- Background checks still ask GitHub for the latest version. Installs already
+  on 1.2.0 link straight to GitHub, so their update clicks stay unattributed.
+- **Riverside overlay fix (3 December):** Riverside camera previews stay
+  visible on Joanne's Windows setup when Sightline is maximised or fullscreen.
+  Both modes fill their usual bounds with 99.6% native window opacity and
+  leave no bright strip around the overlay.
 
 
 <a id="rc17"></a>
