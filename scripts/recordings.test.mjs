@@ -74,7 +74,12 @@ const zipPath = path.join( dir, "pack.zip" );
 await fs.writeFile( zipPath, zipFiles( files ) );
 if ( process.platform === "win32" ) {
 	const out = path.join( dir, "unzipped" );
-	execFileSync( "powershell", [ "-NoProfile", "-Command", `Expand-Archive -LiteralPath '${ zipPath }' -DestinationPath '${ out }'` ] );
+	// Use the ZIP API directly. CI can expose the PowerShell 7 Archive module
+	// to Windows PowerShell 5.1, where its ExtractToDirectory overload fails.
+	execFileSync( "powershell", [ "-NoProfile", "-NonInteractive", "-Command",
+		"$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory($env:SIGHTLINE_TEST_ZIP, $env:SIGHTLINE_TEST_UNZIP)" ], {
+		env: { ...process.env, SIGHTLINE_TEST_ZIP: zipPath, SIGHTLINE_TEST_UNZIP: out }
+	} );
 	for ( const [ name, contents ] of Object.entries( files ) ) {
 		assert.equal( await fs.readFile( path.join( out, name ), "utf-8" ), contents, name );
 	}
