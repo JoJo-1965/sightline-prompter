@@ -97,9 +97,9 @@ feature backlog; see [mapping and migration](docs/CONTROLLER-COMPATIBILITY.md).
 - [ ] After a build with the new link ships, check its tagged visits in JL site
   analytics. The 1.2.0 notice opens GitHub directly, so use GitHub's per-release
   download totals for the 2.0.0 launch.
-- [ ] **Elgato submission: Waiting for sign-in.** Resume after confirming
-  Maker Console access. Submit 0.2.1.7 to the existing listing with automatic
-  publication off.
+- [x] Submit companion 0.2.1.7 to the existing Elgato listing with automatic
+  publication off. Maker Console shows **Pending review** as of 3 December 2026.
+- [ ] Review Elgato's decision and test the processed package before publication.
 - [ ] Configure GA4 for Joanne's Ko-fi page as a release analytics follow-up.
   Check whether a web stream is already connected, then connect a Ko-fi web
   stream if needed. Open **Support on Ko-fi** from RC18 and verify that Traffic
@@ -309,7 +309,7 @@ the [current feature grid](docs/FEATURE-GRID.md) for the 2.0.0 reference.
   [Open the Marketplace listing](https://marketplace.elgato.com/product/sightline-prompter-34676f28-e2e5-422d-9b48-e03dfd80bebe).
   This is the released 0.2.0 companion; Elgato displays its version as 0.2.
   The 0.2.1.7 direct download is available alongside Sightline 2.0.0.
-  Its Marketplace submission is **waiting for sign-in**.
+  Its Marketplace submission is **pending review**, with automatic publication off.
 
 ### Shipped in 1.2.0
 
