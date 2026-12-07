@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "basis": "Sightline 2.0.1 RC1 preview, documentation revision 36, 7 December 2026",
+  "basis": "Sightline 2.0.1, documentation revision 37, 7 December 2026",
   "date": "7 December 2026",
-  "sourceBuild": "5afdb7f",
-  "buildVersion": "2.0.1-rc.1",
-  "publicationStatus": "preview",
-  "appRelease": "2.0.0",
+  "sourceBuild": "cf9640f",
+  "buildVersion": "2.0.1",
+  "publicationStatus": "released",
+  "appRelease": "2.0.1",
   "pluginRelease": "0.2.0",
-  "sourceUrl": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/FEATURE-GRID.md",
-  "sourceSha256": "474c766ac21929bb51aa17f193210848ad825a77a54f7151fea9b7d7b1d23952",
+  "sourceUrl": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/FEATURE-GRID.md",
+  "sourceSha256": "aa29f22d843d2ba4284915a026a1833bb990790dbeddbbbdbd9d99888063b9ce",
   "support": [
     "Included",
     "Optional",
@@ -23,11 +23,11 @@
       "references": [
         {
           "name": "Getting started",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/01-getting-started.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/01-getting-started.md"
         },
         {
           "name": "Policies",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/POLICIES.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/POLICIES.md"
         }
       ],
       "rows": [
@@ -99,11 +99,11 @@
       "references": [
         {
           "name": "Scrolling and voice",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/03-scrolling-and-voice.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/03-scrolling-and-voice.md"
         },
         {
           "name": "Recording a take",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/05-recording-a-take.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/05-recording-a-take.md"
         }
       ],
       "rows": [
@@ -205,7 +205,7 @@
       "references": [
         {
           "name": "Speech engines and command phrases",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/03-scrolling-and-voice.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/03-scrolling-and-voice.md"
         }
       ],
       "rows": [
@@ -307,7 +307,7 @@
       "references": [
         {
           "name": "Writing scripts",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/02-scripts.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/02-scripts.md"
         }
       ],
       "rows": [
@@ -409,11 +409,11 @@
       "references": [
         {
           "name": "Script directives",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/SCRIPT-DIRECTIVES.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/SCRIPT-DIRECTIVES.md"
         },
         {
           "name": "AI script brief",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/AI-SCRIPT-BRIEF.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/AI-SCRIPT-BRIEF.md"
         }
       ],
       "rows": [
@@ -533,11 +533,11 @@
       "references": [
         {
           "name": "Layout and display",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/04-layout-and-display.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/04-layout-and-display.md"
         },
         {
           "name": "Settings",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/07-settings.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/07-settings.md"
         }
       ],
       "rows": [
@@ -645,11 +645,11 @@
       "references": [
         {
           "name": "Layout and display",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/04-layout-and-display.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/04-layout-and-display.md"
         },
         {
           "name": "Remotes and screens",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/06-remotes-and-screens.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/06-remotes-and-screens.md"
         }
       ],
       "rows": [
@@ -751,15 +751,15 @@
       "references": [
         {
           "name": "Prepare to record",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/16-prepare-to-record.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/16-prepare-to-record.md"
         },
         {
           "name": "Head guide and controls",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/06-remotes-and-screens.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/06-remotes-and-screens.md"
         },
         {
           "name": "Production handover",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/12-production-handover.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/12-production-handover.md"
         }
       ],
       "rows": [
@@ -903,11 +903,11 @@
       "references": [
         {
           "name": "Remotes and screens",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/06-remotes-and-screens.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/06-remotes-and-screens.md"
         },
         {
           "name": "Shortcuts",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/08-shortcuts-and-troubleshooting.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/08-shortcuts-and-troubleshooting.md"
         }
       ],
       "rows": [
@@ -955,7 +955,7 @@
       "references": [
         {
           "name": "Pad and phone setup",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/06-remotes-and-screens.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/06-remotes-and-screens.md"
         }
       ],
       "rows": [
@@ -1057,7 +1057,7 @@
       "references": [
         {
           "name": "Stream Deck installation, permissions and profiles",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/06-remotes-and-screens.md#stream-deck"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/06-remotes-and-screens.md#stream-deck"
         }
       ],
       "rows": [
@@ -1195,11 +1195,11 @@
       "references": [
         {
           "name": "Recording with OBS",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/11-obs.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/11-obs.md"
         },
         {
           "name": "OBS setup assistant",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/15-obs-setup.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/15-obs-setup.md"
         }
       ],
       "rows": [
@@ -1343,11 +1343,11 @@
       "references": [
         {
           "name": "Sound check and scratch audio",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/05-recording-a-take.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/05-recording-a-take.md"
         },
         {
           "name": "Production handover",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/12-production-handover.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/12-production-handover.md"
         }
       ],
       "rows": [
@@ -1431,11 +1431,11 @@
       "references": [
         {
           "name": "Take log and edit pack",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/05-recording-a-take.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/05-recording-a-take.md"
         },
         {
           "name": "Production handover",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/12-production-handover.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/12-production-handover.md"
         }
       ],
       "rows": [
@@ -1579,11 +1579,11 @@
       "references": [
         {
           "name": "Script health",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/02-scripts.md#script-health-before-you-read"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/02-scripts.md#script-health-before-you-read"
         },
         {
           "name": "Rehearsal coaching",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/05-recording-a-take.md#rehearsal-coaching"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/05-recording-a-take.md#rehearsal-coaching"
         }
       ],
       "rows": [
@@ -1649,11 +1649,11 @@
       "references": [
         {
           "name": "Working with AI and the local API",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/09-working-with-ai.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/09-working-with-ai.md"
         },
         {
           "name": "Setting up your AI",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/10-setting-up-your-ai.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/10-setting-up-your-ai.md"
         }
       ],
       "rows": [
@@ -1743,15 +1743,15 @@
       "references": [
         {
           "name": "Settings",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/07-settings.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/07-settings.md"
         },
         {
           "name": "Screenshot gallery",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/settings-gallery.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/settings-gallery.md"
         },
         {
           "name": "User guide",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/README.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/README.md"
         }
       ],
       "rows": [
@@ -1883,11 +1883,11 @@
       "references": [
         {
           "name": "Privacy and accessibility policies",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/POLICIES.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/POLICIES.md"
         },
         {
           "name": "Acceptance walkthrough",
-          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/guide/14-acceptance-test.md"
+          "href": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/guide/14-acceptance-test.md"
         }
       ],
       "rows": [

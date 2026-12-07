@@ -136,9 +136,11 @@ on your own setup. OBS-scene calibration is a sampled preview, not the encoder o
 
 ## Change log
 
-### Unreleased
+### 2.0.1 — 7 December 2026
 
-- Improved spacing in About and simplified the update and coffee reminder labels.
+- Fixed the blank phone remote after pairing.
+- Improved spacing in About and simplified the startup update and coffee reminder labels.
+  [Hotfix release notes](docs/RELEASE-2.0.1.md)
 
 ### 2.0.1 RC1 — 7 December 2026
 

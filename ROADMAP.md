@@ -1,11 +1,11 @@
 # Sightline Prompter roadmap
 
-Updated 3 December 2026. [**Sightline 2.0.0 is released**](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.0).
+Updated 7 December 2026. [**Sightline 2.0.1 hotfix**](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.1).
 The release includes the [Stream Deck 0.2.1.7 direct download](https://github.com/JoJo-1965/sightline-prompter/releases/download/v2.0.0/Sightline-StreamDeck-0.2.1.7.streamDeckPlugin).
 Elgato Marketplace still carries companion **0.2.0**.
 
-**2.0.1 RC1** restores the phone remote after pairing. See the
-[candidate notes](docs/RELEASE-2.0.1.md) for the physical-phone acceptance check.
+**2.0.1** restores the phone remote after pairing and improves the About layout.
+See the [hotfix notes](docs/RELEASE-2.0.1.md).
 
 **Next feature milestone in planning: v2.1 RC1.** Start with recorded Voice regressions,
 a complete local recording setup and opt-in review after Finish. See the
@@ -19,7 +19,7 @@ back. Scores and sizes are planning assessments.
 
 | Order | Outcome | Value | Size | v2 scope | Position / next step |
 | --- | --- | --- | --- | --- | --- |
-| Now | [Support the 2.0.0 release](#release-acceptance) | Follow-up | UAT | 2.0.0 | Triage recording, microphone, display and controller reports. Track Elgato submission separately. |
+| Now | [Support the 2.0 release](#release-acceptance) | Follow-up | UAT | 2.0.1 | Triage recording, microphone, display and controller reports. Track Elgato submission separately. |
 | 1 | [Reliable Voice and commands](#recording-and-onboarding-detail) | ★★★ | M | Existing-feature fixes / UAT | Reproduce recorded misses and tracking stalls; extend regression audio. |
 | 2 | [Trustworthy take/file identity](#recording-and-onboarding-detail) | ★★★ | M | RC15 batch | Verify first takes, external recorder restarts and every actual output file. |
 | RC1 prep | [Local recording readiness](docs/PLAN-2.1-RC1.md#local-recording-setup) | ★★★ | M | v2.1 RC1 proposal | Capture 15 seconds of empty-room video for the assembler. Check room noise, voice and head position in Prepare to record. |
