@@ -4,7 +4,10 @@ Updated 3 December 2026. [**Sightline 2.0.0 is released**](https://github.com/Jo
 The release includes the [Stream Deck 0.2.1.7 direct download](https://github.com/JoJo-1965/sightline-prompter/releases/download/v2.0.0/Sightline-StreamDeck-0.2.1.7.streamDeckPlugin).
 Elgato Marketplace still carries companion **0.2.0**.
 
-**Next milestone in planning: v2.1 RC1.** Start with recorded Voice regressions,
+**2.0.1 RC1** restores the phone remote after pairing. See the
+[candidate notes](docs/RELEASE-2.0.1.md) for the physical-phone acceptance check.
+
+**Next feature milestone in planning: v2.1 RC1.** Start with recorded Voice regressions,
 a complete local recording setup and opt-in review after Finish. See the
 [ranked v2.1 candidate plan](docs/PLAN-2.1-RC1.md).
 

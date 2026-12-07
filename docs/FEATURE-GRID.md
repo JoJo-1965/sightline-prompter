@@ -1,14 +1,13 @@
 # Sightline Prompter feature grid
 
-**Review basis: Sightline 2.0.0, documentation revision 35, 3 December 2026.**
-**Build version:** `2.0.0` · **Publication status:** Released
+**Review basis: Sightline 2.0.1 RC1 preview, documentation revision 36, 7 December 2026.**
+**Build version:** `2.0.1-rc.1` · **Publication status:** Preview
 
 **Maintained source:** [Feature grid](https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.0/docs/FEATURE-GRID.md)
 
-Sightline 2.0.0 is built from `92f9c90`, the signed-off RC18 source with
-the current release workflow. The public app release remains **2.0.0** for
-this feature reference. Stream Deck plugin **0.2.0** is the published
-companion. Rows that require 0.2.1.7 identify the separate candidate.
+Sightline 2.0.1 RC1 is built from `5afdb7f` with the phone remote loading fix.
+The public app release remains **2.0.0**. Stream Deck plugin **0.2.0** is the
+published companion. Rows that require 0.2.1.7 refer to the separate download.
 
 **RC6 corrections:** bare and timed `{pause}` directives apply only to Scroll;
 Voice follows naturally, including linked recording. RC10 supersedes the former Voice `{stop}` hold; Scroll still holds. Paused review leaves opening comments clear of the floating

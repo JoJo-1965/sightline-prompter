@@ -136,10 +136,10 @@ on your own setup. OBS-scene calibration is a sampled preview, not the encoder o
 
 ## Change log
 
-### Unreleased
+### 2.0.1 RC1 — 7 December 2026
 
 - Fixed a blank phone remote after pairing. The phone now loads the shared
-  controls and can start, pause and move between sections.
+  controls and can start, pause and move between sections. [Candidate notes](docs/RELEASE-2.0.1.md).
 
 ### 2.0.0
 
