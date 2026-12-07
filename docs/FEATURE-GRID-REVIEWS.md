@@ -1,5 +1,12 @@
 # Feature-matrix review record
 
+## 7 December 2026 — About layout
+
+Improved spacing between the About sections, buttons and supporting text.
+The startup check keeps its download explanation, and coffee reminder help
+explains the per-version preference. The feature grid already describes
+About, credits and support.
+
 ## 7 December 2026 — Phone remote loading fix
 
 The phone page can load its bundled controller module after pairing. The

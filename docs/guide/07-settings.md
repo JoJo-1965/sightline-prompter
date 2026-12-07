@@ -291,8 +291,12 @@ recording route: check a short recorded file.
 is available, **What's new and download** opens the Sightline website. The same
 link appears in the startup notice. It carries a campaign tag for the offered
 version, which the website records only if you allow analytics there.
+**Check for updates on startup** asks GitHub when Sightline opens. You choose
+when to download a release.
 **Support on Ko-fi** opens Joanne's Ko-fi page in the browser with a Sightline
 referral tag. The same option is in the Help menu.
+**Hide coffee reminders** under **Help and support** applies to the current
+version. A new release resets the choice.
 **F1 / ?** and voice help use grouped topics and omit disabled feature keys.
 See the [screenshot gallery](settings-gallery.md) and
 [privacy, terms and support](../POLICIES.md).

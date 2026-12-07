@@ -321,6 +321,37 @@ try {
 		}
 		assert.fail( `Settings did not resize to ${ width }×${ height }` );
 	};
+	const checkAboutSpacing = async name => {
+		await settings.evaluate( 'document.querySelector(".settings-subtabs [data-tab=version]").click()' );
+		const row = await settings.evaluate( `(() => {
+			const input = document.getElementById( "set-hide-support-reminder" );
+			const label = input.labels[0];
+			const help = label.parentElement.querySelector( ".settings-help-button" );
+			const text = document.createRange();
+			text.selectNodeContents( label );
+			const centre = element => {
+				const bounds = element.getBoundingClientRect();
+				return bounds.top + bounds.height / 2;
+			};
+			const box = selector => document.querySelector( selector ).getBoundingClientRect();
+			const verticalGap = ( a, b ) => box( b ).top - box( a ).bottom;
+			const start = "[data-settings-control=set-check-updates]";
+			const links = ".settings-about-links";
+			const minimumGap = innerHeight <= 560 ? 6 : 8;
+			const verticalGaps = [
+				verticalGap( ".settings-about-intro", "#settings-about-updates" ),
+				verticalGap( "#settings-about-updates", start ),
+				verticalGap( start, links ),
+				verticalGap( "fieldset:has(> #settings-about-full) p", "#settings-about-full" )
+			];
+			return { label: label.textContent, lines: text.getClientRects().length,
+				aligned: Math.abs( centre( help ) - centre( input ) ) <= 2,
+				spaced: verticalGaps.every( gap => gap >= minimumGap - .1 )
+					&& box( links + " a:last-child" ).left - box( links + " a:first-child" ).right >= 13.9 };
+		})()` );
+		assert.deepEqual( row, { label: "Hide coffee reminders", lines: 1, aligned: true, spaced: true }, name );
+		await aidShot( name );
+	};
 	for ( const [ width, height ] of [ [ 1024, 600 ], [ 680, 600 ], [ 576, 539 ], [ 560, 500 ] ] ) {
 		await resize( width, height ); await pause( 120 );
 		console.log( "Viewport:", await settings.evaluate( '({width:innerWidth,height:innerHeight,wide:matchMedia("(min-width:921px)").matches,display:getComputedStyle(document.querySelector(".settings-workspace > .settings-preview-pane")).display})' ) );
@@ -343,6 +374,7 @@ try {
 		assert.deepEqual( failures, [], `Every section fits at ${ width }×${ height }` );
 		assert.equal( await settings.evaluate( '!!document.querySelector(".settings-compact-nav").getClientRects().length&&!document.querySelector(".settings-navigation").getClientRects().length' ), true, "Compact navigation fits the smaller frame" );
 		assert.equal( await settings.evaluate( '!!document.querySelector(".settings-workspace > .settings-preview-pane").getClientRects().length' ), width > 920, "Preview placement depends on width rather than height" );
+		if ( width === 560 ) await checkAboutSpacing( "about-compact" );
 		if ( width > 920 ) continue;
 		await settings.evaluate( 'document.querySelector(".settings-open-preview").click()' );
 		const detached = await connect( "utility-window.html?panel=preview" ); await pause( 150 );
@@ -388,6 +420,7 @@ try {
 	assert.equal( await previewWindow.evaluate( 'document.querySelector(".settings-floating-preview").hidden' ), true, "Native X closes only the preview" );
 	assert.equal( await settings.evaluate( '!document.getElementById("settings-modal").classList.contains("hidden")' ), true );
 	await resize( 1064, 691 );
+	await checkAboutSpacing( "about-desktop" );
 	await settings.evaluate( 'document.getElementById("settings-cancel").click()' ); await pause( 100 );
 	await main.evaluate( 'document.getElementById("cb-settings").click()' ); await pause( 150 );
 	await settings.evaluate( 'document.querySelector("[data-tab=background]").click();const theme=document.getElementById("lp-theme");theme.value="cream";theme.dispatchEvent(new Event("change",{bubbles:true}));const opacity=document.getElementById("lp-bg-opacity");opacity.value=50;opacity.dispatchEvent(new Event("input",{bubbles:true}))' );

@@ -469,12 +469,14 @@ export function createSettingsWorkspace( root, { getState, getGuideState = () =>
 		destination.append( node );
 	};
 	const support = section( "support", "Help and support" );
-	for ( const id of [ "settings-about-guide", "settings-about-support", "settings-about-kofi" ] ) move( id, support );
+	const supportActions = el( "div", { className: "settings-inline-actions" } );
+	support.append( supportActions );
+	for ( const id of [ "settings-about-guide", "settings-about-support", "settings-about-kofi" ] ) move( id, supportActions );
 	const credits = section( "credits", "Credits" );
 	credits.append( el( "p", {}, "Sightline Prompter is developed by Joanne Lockwood, SEE Change Happen Ltd, from David Neal’s Electron Teleprompter. Distributed under the MIT licence." ) );
 	move( "settings-about-full", credits );
 	support.dataset.tab = credits.dataset.tab = "version";
-	check( support, "set-hide-support-reminder", "Hide coffee reminders for this version", "hideSupportReminder", false, "Stops the occasional coffee reminder for this version. A new release resets this choice. You can still use the Support Sightline link here." );
+	check( support, "set-hide-support-reminder", "Hide coffee reminders", "hideSupportReminder", false, "Hides the occasional reminder for this version only. A new release resets this choice. The support links are still available here." );
 	const logs = section( "logs", "Support logs" );
 	const soundDependency = section( "sound", "Microphone input" );
 	soundDependency.dataset.settingsFirst = "true";

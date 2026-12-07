@@ -1248,27 +1248,27 @@
         </fieldset>
         <fieldset data-tab="about" class="settings-about">
           <legend>Sightline Prompter</legend>
-          <p class="settings-about-version" id="settings-about-version"></p>
-          <p>
-            The teleprompter that works with your AI.
-          </p>
-          <p class="settings-about-actions">
+          <div class="settings-about-intro">
+            <p class="settings-about-version" id="settings-about-version"></p>
+            <p>The teleprompter that works with your AI.</p>
+          </div>
+          <div class="settings-about-updates">
             <button type="button" id="settings-about-full">Credits and licence…</button>
             <button type="button" id="settings-about-guide">User guide</button>
             <button type="button" id="settings-about-updates">Check for updates</button>
             <button type="button" id="settings-about-support">☕ Support Sightline</button>
             <button type="button" id="settings-about-kofi">Support on Ko-fi</button>
-          </p>
+            <p id="settings-about-update" aria-live="polite"></p>
+          </div>
           <p class="field-hint">Sightline is free. If it helps you, you can say thanks with a coffee in Joanne's tip jar.</p>
-          <p class="field-hint" id="settings-about-update" aria-live="polite"></p>
-          <label class="check"
-            ><input id="set-check-updates" type="checkbox" /> Check for updates when
-            Sightline starts (asks GitHub; nothing downloads by itself)</label
-          >
-          <p class="field-hint">
-            <a href="https://github.com/JoJo-1965/sightline-prompter" target="_blank">github.com/JoJo-1965/sightline-prompter</a>
-            ·
-            <a href="https://joannelockwood.co.uk/sightline" target="_blank">joannelockwood.co.uk/sightline</a>
+          <label class="check">
+            <input id="set-check-updates" type="checkbox" />
+            Check for updates on startup
+            <span class="settings-about-update-detail">Checks GitHub. You choose when to download.</span>
+          </label>
+          <p class="settings-about-links">
+            <a href="https://github.com/JoJo-1965/sightline-prompter" target="_blank">Sightline on GitHub</a>
+            <a href="https://joannelockwood.co.uk/sightline" target="_blank">Sightline website</a>
           </p>
         </fieldset>
 

@@ -78,6 +78,14 @@ body.utility-window #tools-panel.tools-redesign { position: static; width: 100%;
 #settings-modal.settings-redesign .mapping-row { display: grid; grid-template-columns: minmax(90px,.7fr) minmax(130px,1fr) auto; gap: 8px; align-items: center; }
 #settings-modal.settings-redesign .settings-window-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin-bottom: 10px; }
 #settings-modal.settings-redesign .settings-window-choices .settings-row { grid-template-columns: minmax(0,1fr) auto; }
+#settings-modal.settings-redesign .settings-control-row[data-settings-control="set-hide-support-reminder"] {
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+#settings-modal.settings-redesign [data-settings-control="set-hide-support-reminder"] .settings-help-button {
+	align-self: center;
+	margin-block: 0;
+	transform: none;
+}
 @media (max-width: 820px), (max-height: 620px) {
 	#settings-modal.settings-redesign :is(#lp-text-opacity,#lp-text-brightness) { margin: 0; }
 	#settings-modal.settings-redesign .settings-interface-config > .field-hint:not([id]):not([data-essential]) { display: none; }
@@ -201,6 +209,41 @@ body:not(.utility-window) #settings-modal.settings-redesign .settings-content {w
 #settings-modal.settings-redesign .settings-section-content:has( > [data-settings-page="checklist"]:not([hidden]), > [data-settings-page="obs"]:not([hidden]), > [data-settings-page="api"]:not([hidden]) ) {
 	overflow-y: auto;
 	overscroll-behavior: contain;
+}
+#settings-modal.settings-redesign #settings-page-version {
+	--about-control-gap: 8px;
+	display: grid;
+	gap: 16px;
+}
+#settings-modal.settings-redesign #settings-page-version > fieldset {
+	display: grid;
+	gap: var(--about-control-gap);
+	margin: 0;
+}
+#settings-modal.settings-redesign #settings-page-version > fieldset > legend { margin-block-end: var(--about-control-gap); }
+#settings-modal.settings-redesign #settings-page-version :is(.settings-inline-actions, .settings-control-check) {
+	gap: var(--about-control-gap);
+	margin: 0;
+}
+#settings-modal.settings-redesign #settings-page-version > fieldset > button { justify-self: start; }
+#settings-modal.settings-redesign #settings-page-version p { line-height: 1.5; }
+#settings-modal.settings-redesign .settings-about-intro { display: grid; gap: 3px; }
+#settings-modal.settings-redesign #settings-about-update:not(:empty) { margin-block-start: 6px; }
+#settings-modal.settings-redesign #settings-page-version .settings-control-check { align-items: start; padding: 0; }
+#settings-modal.settings-redesign #set-check-updates { flex: 0 0 17px; margin: 1px 0 0; }
+#settings-modal.settings-redesign .settings-about-update-detail {
+	display: block;
+	margin-block-start: 3px;
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 400;
+}
+#settings-modal.settings-redesign .settings-about-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+@media (max-height: 560px) {
+	#settings-modal.settings-redesign #settings-page-version {
+		--about-control-gap: 6px;
+		gap: 12px;
+	}
 }
 .settings-hud-example { display: inline-flex; align-items: center; padding: 7px 14px; margin: 4px 0 8px; border-radius: 999px; background: #f3d16a; color: #30260d; font: 700 15px/1.2 "Segoe UI", sans-serif; }
 .settings-hud-example[hidden] { display: none; }
