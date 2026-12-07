@@ -1,6 +1,6 @@
 # Sightline Prompter features
 
-**Sightline 2.0.0 · Stream Deck companion 0.2.0**
+**Sightline 2.0.1 · Stream Deck companion 0.2.0**
 
 Explore the [full feature grid](FEATURE-GRID.md) for options, requirements
 and limits. You can also open the [searchable HTML](FEATURE-GRID.html) or

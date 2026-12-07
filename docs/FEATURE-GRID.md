@@ -6,8 +6,9 @@
 **Maintained source:** [Feature grid](https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/FEATURE-GRID.md)
 
 Sightline 2.0.1 is built from `cf9640f` with the phone remote fix and About
-layout updates. The public app release remains **2.0.1**. Stream Deck plugin **0.2.0** is the
-published companion. Rows that require 0.2.1.7 refer to the separate download.
+layout updates. The public app release remains **2.0.1**. Stream Deck plugin
+**0.2.0** is the published companion. Rows that require 0.2.1.7 refer to the
+separate download.
 
 **RC6 corrections:** bare and timed `{pause}` directives apply only to Scroll;
 Voice follows naturally, including linked recording. RC10 supersedes the former Voice `{stop}` hold; Scroll still holds. Paused review leaves opening comments clear of the floating
@@ -464,7 +465,7 @@ Reference: [Privacy and accessibility policies](POLICIES.md) and [Acceptance wal
 | Session microphone/command/OBS diagnostics | Optional | RC15: Debug status shows actual input/processing, listening, recent resolved/missed command words/results and separate OBS states. Clear or ten-minute expiry removes recent command words. | Session-only; no new microphone/capture request, persistent command trace, support-log word inclusion or automatic upload. Ordinary script speech is not retained by this panel. |
 | Recording-state honesty | Included | Confirmed stopped/recording/paused states are distinct from unknown/disconnected. | UI state cannot certify that the resulting picture/audio is usable. |
 | Hardware acceptance | Limited | Walkthrough covers real camera, mic, controls, clean tracks, sync and output inspection. | Local automated tests do not replace camera/mic and physical-control testing. |
-| Release and reference basis | Included | This grid describes Sightline 2.0.0 and Stream Deck companion 0.2.0, with separate requirements for candidate companion functions. | Platform/device acceptance and the listed feature limits still apply. Historical RC notes are archived separately. |
+| Release and reference basis | Included | This grid describes Sightline 2.0.1 and Stream Deck companion 0.2.0, with separate requirements for candidate companion functions. | Platform/device acceptance and the listed feature limits still apply. Historical RC notes are archived separately. |
 | Reviewer comparison scope | Included | Compare prompting, control, scripting, production handover, privacy and setup effort separately. | No competitor feature, price, performance ranking or endorsement is asserted here. |
 
 ## Maintaining this grid

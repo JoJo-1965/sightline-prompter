@@ -1,9 +1,9 @@
 # Download and install Sightline
 
-**Sightline 2.0.0 — Windows installers are unsigned. Mac apps are ad-hoc signed
+**Sightline 2.0.1 — Windows installers are unsigned. Mac apps are ad-hoc signed
 and are not Apple-notarised.** Your browser or operating system may ask for
 an extra confirmation. The steps below apply to a download you have chosen
-from the [official Sightline release](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.0).
+from the [official Sightline release](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.1).
 
 The pictures are **illustrations**, not screenshots from your computer.
 Wording and available actions can vary with browser/OS version and device policy.
@@ -12,8 +12,8 @@ Wording and available actions can vary with browser/OS version and device policy
 
 | Computer | Release asset |
 | --- | --- |
-| Windows 10/11, x64 | `Sightline-Prompter-Setup-2.0.0.exe` |
-| Mac with Apple silicon | `Sightline-Prompter-2.0.0-arm64.dmg` |
+| Windows 10/11, x64 | `Sightline-Prompter-Setup-2.0.1.exe` |
+| Mac with Apple silicon | `Sightline-Prompter-2.0.1-arm64.dmg` |
 | Mac with Intel processor | [Sightline 1.2.0](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v1.2.0) has an Intel installer |
 | Linux | The `.AppImage` or `.deb` for your system |
 
@@ -81,13 +81,13 @@ against the published release; it is not a security review of the app.
 On Windows PowerShell:
 
 ```powershell
-Get-FileHash "$env:USERPROFILE\Downloads\Sightline-Prompter-Setup-2.0.0.exe" -Algorithm SHA256
+Get-FileHash "$env:USERPROFILE\Downloads\Sightline-Prompter-Setup-2.0.1.exe" -Algorithm SHA256
 ```
 
 On a Mac:
 
 ```sh
-shasum -a 256 ~/Downloads/Sightline-Prompter-2.0.0-arm64.dmg
+shasum -a 256 ~/Downloads/Sightline-Prompter-2.0.1-arm64.dmg
 ```
 
 Use the filename that matches your download. You can install Sightline

@@ -7,9 +7,9 @@ with voice following, steady scrolling and Notes / page mode. Keep your words
 near the lens while seeing the call, slides or camera picture behind them.
 For speakers, content creators, trainers and learning teams.
 
-**Sightline 2.0.0 · Stream Deck companion 0.2.0**
+**Sightline 2.0.1 · Stream Deck companion 0.2.0**
 
-[Download Sightline](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.0)
+[Download Sightline](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.1)
 · [User guide](docs/guide/README.md)
 · [Getting started](docs/guide/01-getting-started.md)
 · [Full feature grid](docs/FEATURE-GRID.md)

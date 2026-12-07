@@ -8,7 +8,7 @@
   "appRelease": "2.0.1",
   "pluginRelease": "0.2.0",
   "sourceUrl": "https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/FEATURE-GRID.md",
-  "sourceSha256": "aa29f22d843d2ba4284915a026a1833bb990790dbeddbbbdbd9d99888063b9ce",
+  "sourceSha256": "a7e2f103997d879b179d65d41c81a21670ae5243bc1b58a8129e5576301621cc",
   "support": [
     "Included",
     "Optional",
@@ -1942,7 +1942,7 @@
         {
           "name": "Release and reference basis",
           "support": "Included",
-          "options": "This grid describes Sightline 2.0.0 and Stream Deck companion 0.2.0, with separate requirements for candidate companion functions.",
+          "options": "This grid describes Sightline 2.0.1 and Stream Deck companion 0.2.0, with separate requirements for candidate companion functions.",
           "limits": "Platform/device acceptance and the listed feature limits still apply. Historical RC notes are archived separately."
         },
         {

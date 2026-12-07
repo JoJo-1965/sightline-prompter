@@ -1,6 +1,6 @@
 # Sightline Prompter user guide
 
-**Sightline 2.0.0 · Stream Deck companion 0.2.0 · documentation revision 35**
+**Sightline 2.0.1 · Stream Deck companion 0.2.0 · documentation revision 37**
 
 This is the canonical web/wiki documentation and the source of the guide bundled
 with the installer. A separate GitHub wiki is intentionally disabled to avoid
@@ -12,8 +12,8 @@ camera picture behind it. Choose steady scrolling, voice following or Notes /
 page mode. Voice commands, controllers and your preferred AI are optional.
 Keep your normal production recorder; Sightline adds prompting and take context.
 
-[Download Sightline 2.0.0](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.0)
-· [2.0.0 release notes](../RELEASE-2.0.0.md)
+[Download Sightline 2.0.1](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.1)
+· [2.0.1 hotfix notes](../RELEASE-2.0.1.md)
 · [Feature grid](../FEATURE-GRID.md)
 · [Roadmap](../../ROADMAP.md)
 
