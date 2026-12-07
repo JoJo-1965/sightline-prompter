@@ -27,11 +27,29 @@ const headers = { "X-Sightline-Key": "isolated-test" };
 try {
 	assert.equal( ( await fetch( url + "/status" ) ).status, 401 );
 	assert.equal( ( await fetch( url + "/command?action=toggle", { method: "POST" } ) ).status, 401 );
-	assert.equal( ( await fetch( url + "/assets/control-actions.js" ) ).status, 200 );
-	assert.equal( ( await fetch( url + "/assets/control-surface.js" ) ).status, 200 );
-	assert.equal( ( await fetch( url + "/assets/guide-values.js" ) ).status, 200 );
+	const page = await fetch( url + "/", { headers } );
+	assert.equal( page.status, 200 );
+	const html = await page.text();
+	const assets = new Set( Array.from( html.matchAll( /(?:href|src)="(\/assets\/[^"]+)"/g ), ( [ , asset ] ) => asset ) );
+	assert.ok( assets.has( "/assets/phone-controls.js" ) );
+	// The browser fetches these imports without the pairing key.
+	for ( const asset of assets ) {
+		const response = await fetch( url + asset );
+		assert.equal( response.status, 200, asset );
+		if ( asset.endsWith( ".js" ) ) {
+			assert.match( response.headers.get( "content-type" ), /javascript/, asset );
+			const source = await response.text();
+			for ( const [ , specifier ] of source.matchAll( /^import (?:[^\r\n]+? from )?["'](\.[^"']+)["']/gm ) ) {
+				assets.add( new URL( specifier, url + asset ).pathname );
+			}
+		} else {
+			assert.match( response.headers.get( "content-type" ), /text\/css/, asset );
+			await response.arrayBuffer();
+		}
+	}
 	assert.equal( ( await fetch( url + "/hold?phase=begin", { method: "POST" } ) ).status, 401 );
 	assert.equal( ( await fetch( url + "/assets/main.js", { headers } ) ).status, 404 );
+	assert.equal( ( await fetch( url + "/assets/teleprompter.js", { headers } ) ).status, 404 );
 	assert.deepEqual( ( await fetch( url + "/status", { headers } ).then( r => r.json() ) ).padLayout, PAD_PRESETS.studio );
 	assert.equal( ( await fetch( url + "/command?action=obs-record", { method: "POST", headers } ) ).status, 409 );
 	assert.equal( ( await fetch( url + "/command?action=slot-9", { method: "POST", headers } ) ).status, 409 );

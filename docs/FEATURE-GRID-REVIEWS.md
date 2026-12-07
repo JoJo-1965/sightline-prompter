@@ -1,5 +1,12 @@
 # Feature-matrix review record
 
+## 7 December 2026 — Phone remote loading fix
+
+The phone page can load its bundled controller module after pairing. The
+existing controls, pairing requirements and feature-grid rows still apply.
+The regression test follows the phone page's imports through the HTTP server
+and checks that status and commands still require the pairing key.
+
 ## 3 December 2026 — RC18 Riverside overlay fix
 
 Packaged Windows checks verified bounds, opacity, monitor selection and window

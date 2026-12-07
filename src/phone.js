@@ -80,7 +80,7 @@ export function startPhoneServer( {
 			const url = new URL( req.url, "http://phone" );
 			// Only these generic UI assets are public; scripts, state and commands
 			// still require the pairing key. Never resolve arbitrary URL paths.
-			const asset = /^\/assets\/(pad\.css|control-actions\.js|control-buttons\.js|control-icons\.js|phone-controls\.js|control-surface\.js|guide-values\.js)$/.exec( url.pathname );
+			const asset = /^\/assets\/(pad\.css|control-actions\.js|control-buttons\.js|control-icons\.js|controller-workflow\.js|phone-controls\.js|control-surface\.js|guide-values\.js)$/.exec( url.pathname );
 			if ( req.method === "GET" && asset ) return send( 200, asset[1].endsWith( ".css" ) ? "text/css" : "text/javascript", await readFile( path.join( path.dirname( pagePath ), asset[1] ), "utf8" ) );
 			if ( url.pathname === "/favicon.ico" ) return send( 204, "text/plain", "" );
 			const given = url.searchParams.get( "k" ) ?? req.headers["x-sightline-key"];

@@ -136,6 +136,11 @@ on your own setup. OBS-scene calibration is a sampled preview, not the encoder o
 
 ## Change log
 
+### Unreleased
+
+- Fixed a blank phone remote after pairing. The phone now loads the shared
+  controls and can start, pause and move between sections.
+
 ### 2.0.0
 
 Sightline 2.0 improves prompting, recording preparation and review,
