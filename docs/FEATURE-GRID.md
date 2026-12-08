@@ -1,12 +1,12 @@
 # Sightline Prompter feature grid
 
-**Review basis: Sightline 2.0.1, documentation revision 37, 7 December 2026.**
+**Review basis: Sightline 2.0.1, documentation revision 38, 8 December 2026.**
 **Build version:** `2.0.1` · **Publication status:** Released
 
 **Maintained source:** [Feature grid](https://github.com/JoJo-1965/sightline-prompter/blob/v2.0.1/docs/FEATURE-GRID.md)
 
-Sightline 2.0.1 is built from `cf9640f` with the phone remote fix and About
-layout updates. The public app release remains **2.0.1**. Stream Deck plugin
+Sightline 2.0.1 is built from `12d92f9` with the phone remote fix and the
+About and compact layout updates. The public app release remains **2.0.1**. Stream Deck plugin
 **0.2.0** is the published companion. Rows that require 0.2.1.7 refer to the
 separate download.
 

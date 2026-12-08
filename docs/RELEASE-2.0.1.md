@@ -1,6 +1,6 @@
 # Sightline Prompter 2.0.1
 
-## Hotfix · 7 December 2026
+## Hotfix · 8 December 2026
 
 - **Phone remote.** The remote now loads its controls after you scan the QR
   code or open the pairing link. Use Start, Pause, Next and Previous from a

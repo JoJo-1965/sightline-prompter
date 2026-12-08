@@ -1,6 +1,6 @@
 # Sightline Prompter roadmap
 
-Updated 7 December 2026. [**Sightline 2.0.1 hotfix**](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.1).
+Updated 8 December 2026. [**Sightline 2.0.1 hotfix**](https://github.com/JoJo-1965/sightline-prompter/releases/tag/v2.0.1).
 The release includes the [Stream Deck 0.2.1.7 direct download](https://github.com/JoJo-1965/sightline-prompter/releases/download/v2.0.0/Sightline-StreamDeck-0.2.1.7.streamDeckPlugin).
 Elgato Marketplace still carries companion **0.2.0**.
 

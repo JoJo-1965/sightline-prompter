@@ -1,6 +1,6 @@
 # Sightline Prompter user guide
 
-**Sightline 2.0.1 · Stream Deck companion 0.2.0 · documentation revision 37**
+**Sightline 2.0.1 · Stream Deck companion 0.2.0 · documentation revision 38**
 
 This is the canonical web/wiki documentation and the source of the guide bundled
 with the installer. A separate GitHub wiki is intentionally disabled to avoid
