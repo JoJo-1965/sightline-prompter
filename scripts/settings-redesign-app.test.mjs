@@ -282,7 +282,11 @@ try {
 	assert.equal( await settings.evaluate( '!document.querySelector(".settings-workspace .settings-hud-example").hidden&&document.querySelector(".settings-workspace [data-sample=inline]").hidden' ), true, "Reading sample uses the enabled HUD; inline Review remains separate" );
 	await settings.evaluate( 'document.querySelector(".settings-workspace [data-preview-reading=false]").click()' );
 	// Closed disclosures can expose layout boxes even though their contents cannot be reached.
-	const visibleSetting = element => element.checkVisibility() && !element.closest( "[hidden],.hidden,details:not([open])" );
+	const visibleSetting = element => {
+		const closed = element.closest( "details:not([open])" );
+		return element.checkVisibility() && !element.closest( "[hidden],.hidden" )
+			&& ( !closed || closed.querySelector( ":scope > summary" )?.contains( element ) );
+	};
 	const subtopicSpills = async () => settings.evaluate( `(()=>{const failures=[],floor=document.querySelector('.settings-actions').getBoundingClientRect().top;for(const name of ['screens','aids','components','guide']){document.querySelector('.settings-subtabs [data-tab="'+name+'"]').click();const page=document.querySelector('[data-settings-page="'+name+'"]');for(const tab of page.querySelectorAll('.settings-topic-tabs [role=tab]')){tab.click();const spill=[...page.querySelectorAll('input,select,button,p,fieldset')].filter(${ visibleSetting }).filter(x=>x.getBoundingClientRect().bottom>floor||x.getBoundingClientRect().right>innerWidth).map(x=>x.id||x.className);if(spill.length)failures.push({name,group:tab.textContent,spill});}}return failures})()` );
 	assert.deepEqual( await subtopicSpills(), [], "Every visible group fits the desktop frame" );
 	const checkSetupReachable = async () => {
@@ -291,7 +295,7 @@ try {
 	};
 	const checkResultPageReachable = async name => {
 		assert.equal( await settings.evaluate( 'getComputedStyle(document.querySelector(".settings-section-content")).overflowY' ), "auto", "Status-rich pages scroll inside the centre pane" );
-		assert.equal( await settings.evaluate( `(()=>{const pane=document.querySelector('.settings-section-content'),page=document.querySelector('[data-settings-page="${ name }"]'),footer=document.querySelector('.settings-actions').getBoundingClientRect();const controls=[...page.querySelectorAll('button,input,select,.settings-test-result')].filter(${ visibleSetting });const fits=controls.every(x=>{x.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});const r=x.getBoundingClientRect(),p=pane.getBoundingClientRect();return r.top>=p.top-1&&r.bottom<=Math.min(p.bottom,footer.top)+1&&r.left>=p.left-1&&r.right<=p.right+1;});pane.scrollTop=0;return controls.length>2&&fits&&pane.scrollWidth<=pane.clientWidth})()` ), true, `${ name }: controls and persistent results remain reachable above the fixed footer` );
+		assert.equal( await settings.evaluate( `(()=>{const pane=document.querySelector('.settings-section-content'),page=document.querySelector('[data-settings-page="${ name }"]'),footer=document.querySelector('.settings-actions').getBoundingClientRect();const controls=[...page.querySelectorAll('button,input,select,textarea,summary,.settings-test-result')].filter(${ visibleSetting });const fits=controls.every(x=>{x.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});const r=x.getBoundingClientRect(),p=pane.getBoundingClientRect();return r.top>=p.top-1&&r.bottom<=Math.min(p.bottom,footer.top)+1&&r.left>=p.left-1&&r.right<=p.right+1;});pane.scrollTop=0;return controls.length>2&&fits&&pane.scrollWidth<=pane.clientWidth})()` ), true, `${ name }: controls and persistent results remain reachable above the fixed footer` );
 	};
 	const overflow = [];
 	for ( const name of sections ) {
@@ -306,6 +310,11 @@ try {
 		}
 		if ( [ "checklist", "obs", "api", "pad", "mappings", "gamepad" ].includes( name ) ) {
 			await checkResultPageReachable( name );
+			if ( name === "api" ) {
+				await settings.evaluate( 'document.querySelector(".mcp-connection-setup").open = true' );
+				await checkResultPageReachable( name );
+				await settings.evaluate( 'document.querySelector(".mcp-connection-setup").open = false' );
+			}
 			continue;
 		}
 		const clipped = await settings.evaluate( `(()=>{const panel=document.querySelector('[data-settings-page="${ name }"]'), floor=document.querySelector('.settings-actions').getBoundingClientRect().top;return [...panel.querySelectorAll('button,input,select,p,fieldset')].filter(${ visibleSetting }).filter(x=>x.getBoundingClientRect().bottom>floor||x.getBoundingClientRect().right>innerWidth).map(x=>({id:x.id||x.className,text:x.innerText?.slice(0,45),bottom:Math.round(x.getBoundingClientRect().bottom)}))})()` );
