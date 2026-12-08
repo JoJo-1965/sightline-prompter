@@ -1,5 +1,12 @@
 # Feature-matrix review record
 
+## 8 December 2026 — Capture warning in short windows
+
+The capture warning uses less vertical padding in very short windows.
+The compact native check covers the visible toolbar, capture warning and
+head-guide controls together. The API check measures the MCP controls with
+the disclosure open. The feature rows still describe the same controls.
+
 ## 7 December 2026 — About layout
 
 Improved spacing between the About sections, buttons and supporting text.

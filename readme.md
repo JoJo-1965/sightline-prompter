@@ -140,6 +140,7 @@ on your own setup. OBS-scene calibration is a sampled preview, not the encoder o
 
 - Fixed the blank phone remote after pairing.
 - Improved spacing in About and simplified the startup update and coffee reminder labels.
+- Reduced the height of the capture warning in very short prompter windows.
   [Hotfix release notes](docs/RELEASE-2.0.1.md)
 
 ### 2.0.1 RC1 — 7 December 2026

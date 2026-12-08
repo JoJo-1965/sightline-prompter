@@ -74,17 +74,22 @@ try {
 		assert.deepEqual( await artwork( settings ), await artwork( main ), "Settings reuses the toolbar mirror artwork and accessible labels" );
 	}
 	const mainSize = await native.evaluate( "process.getBuiltinModule('module').createRequire(process.cwd()+'/package.json')('electron').BrowserWindow.getAllWindows().find(w=>w.webContents.getURL().includes('teleprompter.html')).getContentSize()" );
+	await main.evaluate( 'window.electron.applyPreferences({settings:{controlsPinned:true}})' );
+	await main.evaluate( 'document.dispatchEvent(new MouseEvent("mousemove",{clientX:5,clientY:5}))' );
 	await main.evaluate( 'window.sessionControlClasses=["guide-status","guide-controls","obs-status","capture-override-note"].map(id=>[id,document.getElementById(id).className]);sessionControlClasses.forEach(([id])=>document.getElementById(id).classList.remove("hidden"))' );
 	for ( const [ width, height ] of [ [ 1024, 600 ], [ 680, 500 ], [ 480, 300 ] ] ) {
 		await native.evaluate( `process.getBuiltinModule('module').createRequire(process.cwd()+'/package.json')('electron').BrowserWindow.getAllWindows().find(w=>w.webContents.getURL().includes('teleprompter.html')).setContentSize(${ width },${ height })` ); await pause( 100 );
+		assert.equal( await main.evaluate( `innerWidth===${ width }&&innerHeight===${ height }&&!document.body.classList.contains("controls-hidden")` ), true, "Measure the visible toolbar at the requested size" );
 		assert.equal( await main.evaluate( '(()=>{const r=["section-status","guide-status","obs-status","capture-override-note"].map(id=>document.getElementById(id).getBoundingClientRect());return r.every(a=>a.left>=0&&a.right<=innerWidth&&a.top>=0&&a.bottom<=innerHeight)&&r.every((a,i)=>r.every((b,j)=>i===j||a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top))})()' ), true, `Section pill and session controls wrap without overlapping at ${ width }×${ height }` );
 		assert.equal( await main.evaluate( '(()=>{const a=document.getElementById("guide-controls").getBoundingClientRect(),b=document.getElementById("guide-off").getBoundingClientRect();return b.left>=a.right&&Math.abs(a.top-b.top)<1&&Math.abs(a.height-b.height)<1})()' ), true, "Guide off stays beside the matching adjustment button" );
-		if ( width === 1024 && process.env.SIGHTLINE_TEST_ARTIFACTS ) {
+		if ( ( width === 1024 || width === 480 ) && process.env.SIGHTLINE_TEST_ARTIFACTS ) {
 			const shot = await main.call( "Page.captureScreenshot", { format: "png" } );
-			await fs.writeFile( path.join( artifacts, "session-controls.png" ), Buffer.from( shot.data, "base64" ) );
+			const image = width === 480 ? "session-controls-compact.png" : "session-controls.png";
+			await fs.writeFile( path.join( artifacts, image ), Buffer.from( shot.data, "base64" ) );
 		}
 	}
 	await main.evaluate( 'sessionControlClasses.forEach(([id,name])=>document.getElementById(id).className=name);delete window.sessionControlClasses' );
+	await main.evaluate( 'window.electron.applyPreferences({settings:{controlsPinned:false}})' );
 	await native.evaluate( `process.getBuiltinModule('module').createRequire(process.cwd()+'/package.json')('electron').BrowserWindow.getAllWindows().find(w=>w.webContents.getURL().includes('teleprompter.html')).setContentSize(${ mainSize[0] },${ mainSize[1] })` );
 	assert.equal( await settings.evaluate( '!!document.querySelector(".settings-workspace")' ), true );
 	const approvedSource = await fs.readFile( path.join( root, "docs/design/settings-and-tools-prototype.html" ), "utf8" );
@@ -276,7 +281,9 @@ try {
 	await settings.evaluate( 'document.querySelector("[data-tab=typography]").click();document.querySelector("[data-text-target=inline]").click();document.querySelector(".settings-workspace [data-preview-reading=true]").click()' );
 	assert.equal( await settings.evaluate( '!document.querySelector(".settings-workspace .settings-hud-example").hidden&&document.querySelector(".settings-workspace [data-sample=inline]").hidden' ), true, "Reading sample uses the enabled HUD; inline Review remains separate" );
 	await settings.evaluate( 'document.querySelector(".settings-workspace [data-preview-reading=false]").click()' );
-	const subtopicSpills = async () => settings.evaluate( `(()=>{const failures=[],floor=document.querySelector('.settings-actions').getBoundingClientRect().top;for(const name of ['screens','aids','components','guide']){document.querySelector('.settings-subtabs [data-tab="'+name+'"]').click();const page=document.querySelector('[data-settings-page="'+name+'"]');for(const tab of page.querySelectorAll('.settings-topic-tabs [role=tab]')){tab.click();const spill=[...page.querySelectorAll('input,select,button,p,fieldset')].filter(x=>x.getClientRects().length&&!x.closest('[hidden],.hidden')).filter(x=>x.getBoundingClientRect().bottom>floor||x.getBoundingClientRect().right>innerWidth).map(x=>x.id||x.className);if(spill.length)failures.push({name,group:tab.textContent,spill});}}return failures})()` );
+	// Closed disclosures can expose layout boxes even though their contents cannot be reached.
+	const visibleSetting = element => element.checkVisibility() && !element.closest( "[hidden],.hidden,details:not([open])" );
+	const subtopicSpills = async () => settings.evaluate( `(()=>{const failures=[],floor=document.querySelector('.settings-actions').getBoundingClientRect().top;for(const name of ['screens','aids','components','guide']){document.querySelector('.settings-subtabs [data-tab="'+name+'"]').click();const page=document.querySelector('[data-settings-page="'+name+'"]');for(const tab of page.querySelectorAll('.settings-topic-tabs [role=tab]')){tab.click();const spill=[...page.querySelectorAll('input,select,button,p,fieldset')].filter(${ visibleSetting }).filter(x=>x.getBoundingClientRect().bottom>floor||x.getBoundingClientRect().right>innerWidth).map(x=>x.id||x.className);if(spill.length)failures.push({name,group:tab.textContent,spill});}}return failures})()` );
 	assert.deepEqual( await subtopicSpills(), [], "Every visible group fits the desktop frame" );
 	const checkSetupReachable = async () => {
 		assert.equal( await settings.evaluate( 'getComputedStyle(document.querySelector(".settings-section-content")).overflowY' ), "auto", "The setup guide scrolls inside the central pane, keeping navigation, preview and footer fixed" );
@@ -284,7 +291,7 @@ try {
 	};
 	const checkResultPageReachable = async name => {
 		assert.equal( await settings.evaluate( 'getComputedStyle(document.querySelector(".settings-section-content")).overflowY' ), "auto", "Status-rich pages scroll inside the centre pane" );
-		assert.equal( await settings.evaluate( `(()=>{const pane=document.querySelector('.settings-section-content'),page=document.querySelector('[data-settings-page="${ name }"]'),footer=document.querySelector('.settings-actions').getBoundingClientRect();const controls=[...page.querySelectorAll('button,input,select,.settings-test-result')].filter(x=>x.getClientRects().length&&!x.closest('[hidden],.hidden'));const fits=controls.every(x=>{x.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});const r=x.getBoundingClientRect(),p=pane.getBoundingClientRect();return r.top>=p.top-1&&r.bottom<=Math.min(p.bottom,footer.top)+1&&r.left>=p.left-1&&r.right<=p.right+1;});pane.scrollTop=0;return controls.length>2&&fits&&pane.scrollWidth<=pane.clientWidth})()` ), true, `${ name }: controls and persistent results remain reachable above the fixed footer` );
+		assert.equal( await settings.evaluate( `(()=>{const pane=document.querySelector('.settings-section-content'),page=document.querySelector('[data-settings-page="${ name }"]'),footer=document.querySelector('.settings-actions').getBoundingClientRect();const controls=[...page.querySelectorAll('button,input,select,.settings-test-result')].filter(${ visibleSetting });const fits=controls.every(x=>{x.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});const r=x.getBoundingClientRect(),p=pane.getBoundingClientRect();return r.top>=p.top-1&&r.bottom<=Math.min(p.bottom,footer.top)+1&&r.left>=p.left-1&&r.right<=p.right+1;});pane.scrollTop=0;return controls.length>2&&fits&&pane.scrollWidth<=pane.clientWidth})()` ), true, `${ name }: controls and persistent results remain reachable above the fixed footer` );
 	};
 	const overflow = [];
 	for ( const name of sections ) {
@@ -301,7 +308,7 @@ try {
 			await checkResultPageReachable( name );
 			continue;
 		}
-		const clipped = await settings.evaluate( `(()=>{const panel=document.querySelector('[data-settings-page="${ name }"]'), floor=document.querySelector('.settings-actions').getBoundingClientRect().top;return [...panel.querySelectorAll('button,input,select,p,fieldset')].filter(x=>x.getClientRects().length&&!x.closest('[hidden],.hidden')).filter(x=>x.getBoundingClientRect().bottom>floor||x.getBoundingClientRect().right>innerWidth).map(x=>({id:x.id||x.className,text:x.innerText?.slice(0,45),bottom:Math.round(x.getBoundingClientRect().bottom)}))})()` );
+		const clipped = await settings.evaluate( `(()=>{const panel=document.querySelector('[data-settings-page="${ name }"]'), floor=document.querySelector('.settings-actions').getBoundingClientRect().top;return [...panel.querySelectorAll('button,input,select,p,fieldset')].filter(${ visibleSetting }).filter(x=>x.getBoundingClientRect().bottom>floor||x.getBoundingClientRect().right>innerWidth).map(x=>({id:x.id||x.className,text:x.innerText?.slice(0,45),bottom:Math.round(x.getBoundingClientRect().bottom)}))})()` );
 		if ( clipped.length ) overflow.push( { name, clipped } );
 	}
 	console.log( "Overflow:", JSON.stringify( overflow ) );
@@ -367,7 +374,7 @@ try {
 				await checkResultPageReachable( name );
 				continue;
 			}
-			const spill = await settings.evaluate( `(()=>{const panel=document.querySelector('[data-settings-page="${ name }"]'),floor=document.querySelector('.settings-actions').getBoundingClientRect().top;return [...panel.querySelectorAll('input,select,button,p,fieldset')].filter(x=>x.getClientRects().length&&!x.closest('[hidden],.hidden')).filter(x=>x.getBoundingClientRect().bottom>floor||x.getBoundingClientRect().right>innerWidth).map(x=>x.id||x.className)})()` );
+			const spill = await settings.evaluate( `(()=>{const panel=document.querySelector('[data-settings-page="${ name }"]'),floor=document.querySelector('.settings-actions').getBoundingClientRect().top;return [...panel.querySelectorAll('input,select,button,p,fieldset')].filter(${ visibleSetting }).filter(x=>x.getBoundingClientRect().bottom>floor||x.getBoundingClientRect().right>innerWidth).map(x=>x.id||x.className)})()` );
 			if ( spill.length ) failures.push( [ name, spill ] );
 		}
 		console.log( `Compact ${ width }×${ height }: ${ JSON.stringify( failures ) }` );

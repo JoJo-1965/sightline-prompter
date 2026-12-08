@@ -9,6 +9,8 @@
 - **About Sightline.** Updates, support and credits have clearer spacing.
   The startup update checkbox has its own explanation, and the coffee
   reminder setting fits on one line at desktop and compact Settings widths.
+- **Compact prompter windows.** The capture warning uses less space in
+  very short windows, leaving room for the head-guide controls below it.
 
 [Phone remote guide](guide/06-remotes-and-screens.md#the-phone-remote) ·
 [2.0.0 release notes](RELEASE-2.0.0.md)
